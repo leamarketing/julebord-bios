@@ -333,7 +333,7 @@ footer{padding-bottom:96px}
     <div class="gratis">Du bestiller maten selv</div>
     <div class="fakta">
       <div><b>Tirsdag 15. des.</b><span>2026</span></div>
-      <div><b>Kl. 17.00</b><span>til ca. 20.00</span></div>
+      <div><b>Kl. 17.00</b><span>middag kl. 19.00</span></div>
       <div><b>Bios Café</b><span>Storslett</span><a class="til-adresse" href="#kart">adresse nederst</a></div>
     </div>
     <div class="knapper"><a class="knapp puls" href="#pamelding">Meld meg på <span aria-hidden="true">→</span></a><a class="knapp matknapp" href="#mat">Bestill mat <span aria-hidden="true">🍽️</span></a></div>
@@ -342,7 +342,7 @@ footer{padding-bottom:96px}
 
 <main>
   <div class="bredde">
-    <div class="vis-inn banner rod"><span>Julemat, korte innlegg og åpne samtaler</span></div>
+    <div class="vis-inn banner rod"><span>Bli kjent, pause og middag</span></div>
     <div class="vis-inn program-wrap">
       <figure class="foto skra">
         <img src="bios-ute.jpg" width="1000" height="563" alt="Bios Café på Storslett i vinterkveld med julelys">
@@ -353,12 +353,9 @@ footer{padding-bottom:96px}
         <h2>Næringsliv, politikere og alle interesserte</h2>
         <div class="kort">
           <ol class="tider">
-            <li><time>17.00</time><span>Velkommen<small>Videoen «Gass, ikke vind» vises</small></span></li>
-            <li><time>17.30</time><span>Julemat<small>Du bestiller selv hos Bios</small></span></li>
-            <li><time>18.15</time><span>Korte innlegg<small>Hvem er vi, og hva vil vi? Våre 25 forslag til kommunens arealplan. Energi 2050: vindkraftdebatten og alternativene.</small></span></li>
-            <li><time>19.00</time><span>Åpne samtaler rundt bordene</span></li>
-            <li><time>19.45</time><span>Oppsummering og veien videre</span></li>
-            <li><time>20.00</time><span>Avslutning</span></li>
+            <li><time>17.00</time><span>Bli kjent<small>Halvannen time</small></span></li>
+            <li><time>18.30</time><span>Pause</span></li>
+            <li><time>19.00</time><span>Middag<small>Du bestiller selv hos Bios</small></span></li>
           </ol>
         </div>
       </div>
@@ -375,7 +372,7 @@ footer{padding-bottom:96px}
         <p>Hver og en bestiller og betaler sin egen mat og drikke hos Bios Café.</p>
       </div>
       <div class="bestill">
-        <a class="knapp puls" href="mailto:jane@bioscafe.no?subject=Matbestilling%20til%20temakvelden%2015.%20desember%20kl.%2017.00&amp;body=Hei%20Bios%21%0A%0AJeg%20vil%20bestille%20mat%20til%20temakvelden%20tirsdag%2015.%20desember%20kl.%2017.00.%0A%0ANavn%3A%0AMobil%3A%0AAntall%20personer%3A%0AVi%20%C3%B8nsker%3A%0A%0AHilsen">Bestill maten på e-post <span aria-hidden="true">✉️</span></a>
+        <a class="knapp puls" href="mailto:jane@bioscafe.no?subject=Matbestilling%20til%20temakvelden%2015.%20desember%20kl.%2017.00%2C%20middag%20kl.%2019.00&amp;body=Hei%20Bios%21%0A%0AJeg%20vil%20bestille%20mat%20til%20middagen%20tirsdag%2015.%20desember%20kl.%2019.00.%0A%0ANavn%3A%0AMobil%3A%0AAntall%20personer%3A%0AVi%20%C3%B8nsker%3A%0A%0AHilsen">Bestill maten på e-post <span aria-hidden="true">✉️</span></a>
         <a class="knapp matknapp" href="tel:+4777765040">Ring Bios: 77 76 50 40 <span aria-hidden="true">📞</span></a>
         <p><a href="https://bioscafe.no/" target="_blank" rel="noopener">Se menyen på bioscafe.no</a><br>E-post: jane@bioscafe.no</p>
       </div>
@@ -529,7 +526,7 @@ skjema.addEventListener("submit", async (e) => {
 document.getElementById("kalender").addEventListener("click", () => {
   const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//julebord-bios//NO","BEGIN:VEVENT",
     "UID:julebord-bios-20261215@leamarketing","DTSTAMP:20261208T120000Z",
-    "DTSTART:20261215T160000Z","DTEND:20261215T190000Z",
+    "DTSTART:20261215T160000Z",
     "SUMMARY:Temakveld med julebord","LOCATION:Bios Café\\, Sentrum 5\\, 9151 Storslett",
     "DESCRIPTION:Du bestiller maten selv. https://leamarketing.github.io/julebord-bios/","END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a");
