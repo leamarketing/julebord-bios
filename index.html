@@ -465,7 +465,8 @@ footer{padding-bottom:96px}
   </div>
 </main>
 
-<footer>Temakveld med julebord · tirsdag 15. desember 2026 kl. 17.00 · Bios Café, Storslett</footer>
+<footer>Temakveld med julebord · tirsdag 15. desember 2026 kl. 17.00 · Bios Café, Storslett<br>
+Vi teller hvor mange ganger siden åpnes. Telleren bruker ingen informasjonskapsler og lagrer ikke hvem du er.</footer>
 
 <script src="supabase-public.js"></script>
 <script>
@@ -475,6 +476,15 @@ const knappSend = document.getElementById("send");
 function feil(id, vis){ document.getElementById(id).classList.toggle("ugyldig", vis); return vis; }
 function melding(tekst){ statusEl.textContent = tekst; statusEl.className = "status vis"; }
 const RING = " Ring eller send melding til Geir på 909 41 122.";
+
+// Anonym teller: ett tall per dag. Ingenting om den besøkende sendes eller lagres.
+if(location.hostname === "leamarketing.github.io"){
+  fetch(window.JB_SUPABASE.url + "/rest/v1/rpc/julebord_bios_tell", {
+    method: "POST", keepalive: true, body: "{}",
+    headers: {"Content-Type": "application/json", apikey: window.JB_SUPABASE.publishable,
+              Authorization: "Bearer " + window.JB_SUPABASE.publishable}
+  }).catch(() => {});
+}
 
 function takk(navn, antall){
   document.getElementById("o-navn").textContent = navn;
