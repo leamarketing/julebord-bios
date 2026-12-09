@@ -49,7 +49,8 @@ async function vis(kode){
       const tr = kropp.insertRow();
       for(const v of [r.navn, r.telefon, r.antall, r.epost, r.tilhorighet, r.hilsen]) tr.insertCell().textContent = v ?? "";
     }
-    tall.textContent = d.rader.length + " påmeldinger, " + sum + " personer";
+    tall.textContent = d.rader.length + " påmeldinger, " + sum + " personer. Siden er åpnet "
+      + (d.apninger ?? 0) + " ganger (telt fra 9. desember).";
     tabell.hidden = false;
     document.getElementById("laas").hidden = true;
   }catch(e){ tall.textContent = "Fikk ikke hentet listen. Prøv igjen."; }
