@@ -15,6 +15,19 @@ button{background:#1d4a3c;color:#fff;border-color:#1d4a3c;cursor:pointer}
 .rull{overflow-x:auto}
 table{width:100%;border-collapse:collapse;background:#fff}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #dcd6c8;vertical-align:top}
+button.sek{background:#fff;color:#1d4a3c}
+.verktoy{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.verktoy[hidden],#bios[hidden]{display:none}
+.gruppe{background:#fff;border:1px solid #dcd6c8;border-radius:10px;padding:10px 14px;margin:0 0 10px;break-inside:avoid}
+.gruppe h3{margin:0 0 4px;font-size:1.05rem}
+.gruppe ul{margin:4px 0 0;padding-left:20px}
+.biskop{display:none}
+@media print{
+  body{background:#fff;padding:0}
+  form,.verktoy,.rull,#tall{display:none!important}
+  #bios{display:block!important}
+  .biskop{display:block}
+}
 </style>
 </head>
 <body>
@@ -22,6 +35,16 @@ th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #dcd6c8;vertical-
   <h1>Påmeldte til julebordet 15. desember</h1>
   <form id="laas"><label for="kode">Arrangørkode</label> <input id="kode" type="password" autocomplete="off"> <button>Vis listen</button></form>
   <p class="tall" id="tall" role="status"></p>
+  <div class="verktoy" id="verktoy" hidden>
+    <button type="button" id="visBios">Oversikt til Bios</button>
+    <button type="button" class="sek" id="visAlt">Hele listen</button>
+    <button type="button" class="sek" id="skrivUt">Skriv ut oversikten til Bios</button>
+  </div>
+  <section id="bios" hidden>
+    <p class="biskop"><b>Julebord på Bios Café, tirsdag 15. desember kl. 17.00.</b> Påmeldt gjennom Polar Arena Land Trust.</p>
+    <p id="biosTall" role="status"></p>
+    <div id="grupper"></div>
+  </section>
   <div class="rull"><table id="tabell" hidden>
     <thead><tr><th>Navn</th><th>Mobil</th><th>Antall</th><th>E-post</th><th>Bedrift, lag, bosted</th><th>Hilsen</th></tr></thead>
     <tbody></tbody>
@@ -51,10 +74,43 @@ async function vis(kode){
     }
     tall.textContent = d.rader.length + " påmeldinger, " + sum + " personer. Siden er åpnet "
       + (d.apninger ?? 0) + " ganger (telt fra 9. desember).";
-    tabell.hidden = false;
+    byggBios(d.rader, sum);
+    document.getElementById("verktoy").hidden = false;
+    visBiosVisning(true);
     document.getElementById("laas").hidden = true;
   }catch(e){ tall.textContent = "Fikk ikke hentet listen. Prøv igjen."; }
 }
+const MAKS = 60;
+function byggBios(rader, sum){
+  const grupper = {};
+  for(const r of rader){
+    const n = (r.tilhorighet || "").trim() || "Uten bedrift eller lag (privat)";
+    (grupper[n] = grupper[n] || []).push(r);
+  }
+  const igjen = Math.max(0, MAKS - sum);
+  document.getElementById("biosTall").textContent =
+    rader.length + " påmeldinger, " + sum + " personer av " + MAKS + " plasser. "
+    + (igjen > 0 ? igjen + " plasser igjen." : "Fullt.") + " Påmeldingsfrist mandag 14. desember kl. 14.00.";
+  const boks = document.getElementById("grupper");
+  boks.textContent = "";
+  const navnene = Object.keys(grupper).sort((a, b) => a.localeCompare(b, "nb"));
+  if(!navnene.length){ boks.textContent = "Ingen påmeldinger ennå."; return; }
+  for(const n of navnene){
+    const rs = grupper[n], antall = rs.reduce((t, r) => t + r.antall, 0);
+    const g = document.createElement("div"); g.className = "gruppe";
+    const h = document.createElement("h3"); h.textContent = n + ": " + antall + (antall === 1 ? " person" : " personer");
+    const ul = document.createElement("ul");
+    for(const r of rs){ const li = document.createElement("li"); li.textContent = r.navn + (r.antall > 1 ? " (" + r.antall + ")" : ""); ul.appendChild(li); }
+    g.append(h, ul); boks.appendChild(g);
+  }
+}
+function visBiosVisning(bios){
+  document.getElementById("bios").hidden = !bios;
+  tabell.hidden = bios;
+}
+document.getElementById("visBios").addEventListener("click", () => visBiosVisning(true));
+document.getElementById("visAlt").addEventListener("click", () => visBiosVisning(false));
+document.getElementById("skrivUt").addEventListener("click", () => { visBiosVisning(true); window.print(); });
 document.getElementById("laas").addEventListener("submit", (e) => { e.preventDefault(); vis(document.getElementById("kode").value); });
 if(location.hash.length > 1) vis(location.hash.slice(1));
 </script>
