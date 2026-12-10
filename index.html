@@ -71,6 +71,7 @@ h2{font-family:Fraunces,Georgia,serif;font-size:clamp(1.7rem,4vw,2.3rem);line-he
 .info-liste{list-style:none;padding:0;margin:18px 0 0}
 .info-liste li{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--linje)}
 .info-liste li span:first-child{flex:0 0 26px;font-size:1.2rem}
+.info-liste li[hidden]{display:none}
 .viktig{margin-top:22px;background:#fff4e0;border-left:5px solid var(--gull);padding:16px 18px;border-radius:10px;font-weight:500}
 form{background:var(--papir);border-radius:20px;padding:28px 24px}
 /* Julepynt rundt skjemaet */
@@ -388,6 +389,8 @@ footer{padding-bottom:96px}
           <li><span aria-hidden="true">🎄</span><span>Tirsdag 15. desember kl. 17.00 på Bios Café.</span></li>
           <li><span aria-hidden="true">🍽️</span><span>Du bestiller og betaler maten selv.</span></li>
           <li><span aria-hidden="true">👫</span><span>Du kan melde på flere i samme skjema.</span></li>
+          <li><span aria-hidden="true">⏰</span><span>Påmeldingsfrist mandag 14. desember kl. 14.00. Maks 60 plasser.</span></li>
+          <li id="plasser-igjen" hidden><span aria-hidden="true">🪑</span><span id="plasser-tekst"></span></li>
         </ul>
         <p class="kontakt">Spørsmål? <b>Geir Amdal</b><br><a href="tel:+4790941122">909 41 122</a><br><a href="mailto:geiramdal@gmail.com">geiramdal@gmail.com</a></p>
       </div>
@@ -429,7 +432,7 @@ footer{padding-bottom:96px}
 
           <div class="felt" id="f-samtykke" style="margin-bottom:0">
             <label class="samtykke"><input type="checkbox" id="samtykke" required>
-              <span>Jeg godtar at vi (Polar Arena Land Trust, ved Geir Amdal) bruker opplysningene til å planlegge kvelden og gi meg beskjed om endringer. Opplysningene slettes etter arrangementet.</span></label>
+              <span>Jeg godtar at vi (Polar Arena Land Trust, ved Geir Amdal) bruker opplysningene til å planlegge kvelden og gi meg beskjed om endringer, og at Bios Café får navn, bedrift, lag eller bosted og antall, så de vet hvem som kommer. Mobil, e-post og hilsen deles ikke med Bios. Opplysningene slettes senest 15. januar 2027. Du kan be om innsyn eller sletting på geiramdal@gmail.com.</span></label>
             <p class="feilmelding" style="margin-top:-14px;margin-bottom:14px">Kryss av for å fullføre påmeldingen.</p>
           </div>
 
@@ -486,6 +489,22 @@ if(location.hostname === "leamarketing.github.io"){
   }).catch(() => {});
 }
 
+// Ledige plasser (bare et tall, ingen navn). Skjemaet vises uansett; tjenesten avgjør om det er plass.
+const PLASSER = 60;
+fetch(window.JB_SUPABASE.url + "/rest/v1/rpc/julebord_bios_status", {
+  method: "POST", body: "{}",
+  headers: {"Content-Type": "application/json", apikey: window.JB_SUPABASE.publishable,
+            Authorization: "Bearer " + window.JB_SUPABASE.publishable}
+}).then(r => r.ok ? r.json() : null).then(d => {
+  if(!d || typeof d.igjen !== "number") return;
+  const li = document.getElementById("plasser-igjen");
+  const t = document.getElementById("plasser-tekst");
+  if(d.stengt) t.textContent = "Påmeldingen er stengt.";
+  else if(d.igjen <= 0) t.textContent = "Alle " + PLASSER + " plassene er tatt.";
+  else t.textContent = d.igjen === 1 ? "Det er 1 plass igjen." : "Det er " + d.igjen + " plasser igjen.";
+  li.hidden = false;
+}).catch(() => {});
+
 function takk(navn, antall){
   document.getElementById("o-navn").textContent = navn;
   document.getElementById("o-antall").textContent = antall + (antall === 1 ? " person" : " personer");
@@ -524,6 +543,10 @@ skjema.addEventListener("submit", async (e) => {
     if(!svar.ok) throw new Error("svar " + svar.status);
     const d = await svar.json();
     if(d.ok) takk(navn, antall);
+    else if(d.feil === "stengt") melding("Påmeldingsfristen gikk ut mandag 14. desember kl. 14.00." + RING);
+    else if(d.feil === "full") melding(d.igjen > 0
+      ? "Det er bare " + d.igjen + (d.igjen === 1 ? " plass" : " plasser") + " igjen, så du kan ikke melde på så mange." + RING
+      : "Alle 60 plassene er tatt." + RING);
     else if(d.feil === "finnes") melding("Dette mobilnummeret er allerede påmeldt. Vil du endre antallet?" + RING);
     else melding("Påmeldingen gikk ikke gjennom. Se over feltene og prøv igjen." + RING);
   }catch(err){
