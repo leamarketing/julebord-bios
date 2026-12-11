@@ -1,0 +1,43 @@
+name: Kontroll av påmeldingen
+
+# Kode og database er én leveranse. Etter hver sammenslåing kjøres databaseendringene (hvis nøkkelen er satt)
+# og siden kontrolleres live. Feiler kontrollen, blir kjøringen rød og GitHub sender e-post.
+# Kontrollen kjøres også hver time slik at en feil oppdages før gjestene merker den.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+jobs:
+  kontroll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kjør databaseendringer (idempotente filer i database/migrasjoner)
+        if: github.event_name != 'schedule'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          PROSJEKT: xprcbxubejpazmdbpsmy
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "::warning::SUPABASE_ACCESS_TOKEN er ikke satt. Databasefilene er IKKE kjørt automatisk. Kjør dem for hånd, kontrollen under avgjør om det holder."
+            exit 0
+          fi
+          for f in $(ls database/migrasjoner/*.sql | sort); do
+            echo "Kjører $f"
+            python3 -c "import json,sys; print(json.dumps({'query': open(sys.argv[1], encoding='utf-8').read()}))" "$f" > body.json
+            kode=$(curl -s -o svar.txt -w '%{http_code}' -X POST "https://api.supabase.com/v1/projects/$PROSJEKT/database/query" \
+              -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" --data @body.json)
+            if [ "$kode" -ge 300 ]; then echo "FEIL $kode i $f"; cat svar.txt; exit 1; fi
+          done
+
+      - name: Vent på at GitHub Pages har lagt ut siden
+        if: github.event_name == 'push'
+        run: sleep 90
+
+      - name: Kontroller siden live (finnes hver databasefunksjon, svarer den riktig)
+        run: python3 scripts/sjekk_live.py https://leamarketing.github.io/julebord-bios/

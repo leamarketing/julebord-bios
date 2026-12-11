@@ -496,14 +496,22 @@ fetch(window.JB_SUPABASE.url + "/rest/v1/rpc/julebord_bios_status", {
   headers: {"Content-Type": "application/json", apikey: window.JB_SUPABASE.publishable,
             Authorization: "Bearer " + window.JB_SUPABASE.publishable}
 }).then(r => r.ok ? r.json() : null).then(d => {
-  if(!d || typeof d.igjen !== "number") return;
   const li = document.getElementById("plasser-igjen");
   const t = document.getElementById("plasser-tekst");
+  if(!d || typeof d.igjen !== "number"){
+    // Ikke skjul feilen: si det rett ut, så gjesten vet hva som gjelder.
+    t.textContent = "Vi får ikke hentet antall ledige plasser nå. Du kan likevel melde deg på, eller ringe oss.";
+    li.hidden = false; return;
+  }
   if(d.stengt) t.textContent = "Påmeldingen er stengt.";
   else if(d.igjen <= 0) t.textContent = "Alle " + PLASSER + " plassene er tatt.";
   else t.textContent = d.igjen === 1 ? "Det er 1 plass igjen." : "Det er " + d.igjen + " plasser igjen.";
   li.hidden = false;
-}).catch(() => {});
+}).catch(() => {
+  const li = document.getElementById("plasser-igjen");
+  document.getElementById("plasser-tekst").textContent = "Vi får ikke hentet antall ledige plasser nå. Du kan likevel melde deg på, eller ringe oss.";
+  li.hidden = false;
+});
 
 function takk(navn, antall){
   document.getElementById("o-navn").textContent = navn;
