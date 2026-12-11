@@ -105,12 +105,26 @@ td.ant{text-align:center;font-weight:700}
 .liten{font-size:.85rem;color:var(--dempet)}
 [hidden]{display:none!important}
 
+textarea{width:100%;padding:11px 14px;border:1.5px solid #8f8778;border-radius:12px;background:#fff;color:var(--blekk);font:inherit;resize:vertical}
+.knapprad{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pl{display:flex;align-items:center;gap:6px}
+.pl input{width:84px;padding:8px 10px;border:1.5px solid #8f8778;border-radius:12px}
+.pl label{font-weight:600;font-size:.85rem}
+.melding{font-size:.85rem;min-height:1.2em;color:var(--dempet);margin:4px 0 0;text-align:right;flex-basis:100%}
+.tl{margin:0 0 14px}
+.tl h3{font-size:1.05rem;margin-bottom:6px}
+.tl svg{width:100%;height:auto;display:block}
+.les{background:#fff;border:1px solid var(--linje);border-radius:14px;padding:22px 26px;font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.45}
+.les h2{font-size:1.2em;margin:0 0 .4em}
+.les p{margin:.5em 0}
+.les:fullscreen{background:var(--natt);color:#fff;overflow:auto;padding:5vh 6vw}
+.les:fullscreen h2{color:var(--gull2)}
 /* Utskrift */
 #dl-topp{display:none}
 @media print{
   @page{margin:12mm}
   body{background:#fff;font-size:11pt}
-  .topp,.tall,.verktoy,.oppdatert,.logg,#hilsner,#alle,.hjelp{display:none!important}
+  .topp,.tall,.verktoy,.oppdatert,.logg,#hilsner,#alle,.hjelp,.behov,.tl,#p-svar,#p-les,#p-etter{display:none!important}
   main{padding:0;max-width:none}
   body.pr-bios #p-dor{display:none!important}
   body.pr-dor #p-bios{display:none!important}
@@ -172,11 +186,15 @@ td.ant{text-align:center;font-weight:700}
       <div class="faner" role="tablist" aria-label="Visning">
         <button class="fane" role="tab" id="f-bios" data-fane="bios" aria-selected="true">Oversikt til Bios</button>
         <button class="fane" role="tab" id="f-dor" data-fane="dor" aria-selected="false">Dørliste</button>
+        <button class="fane" role="tab" id="f-svar" data-fane="svar" aria-selected="false">Mangler svar</button>
+        <button class="fane" role="tab" id="f-les" data-fane="les" aria-selected="false">Opplesning</button>
+        <button class="fane" role="tab" id="f-etter" data-fane="etter" aria-selected="false">Etter festen</button>
         <button class="fane" role="tab" id="f-alle" data-fane="alle" aria-selected="false">Alle påmeldte</button>
         <button class="fane" role="tab" id="f-hils" data-fane="hilsner" aria-selected="false">Hilsner</button>
       </div>
       <div class="sok"><label for="sok" class="liten" style="display:none">Søk</label><input id="sok" type="search" placeholder="Søk navn, mobil, bedrift eller lag" autocomplete="off" aria-label="Søk i påmeldte"></div>
       <div class="hoyre">
+        <div class="pl"><label for="pl">Plasser</label><input id="pl" type="number" min="1" max="500" inputmode="numeric"><button class="knapp lys" id="pl-lagre" type="button">Lagre</button></div>
         <button class="knapp lys" id="oppd" type="button">Oppdater</button>
         <button class="knapp lys" id="kopier" type="button">Kopier oversikt til Bios</button>
         <button class="knapp lys" id="csv" type="button">Last ned til Excel</button>
@@ -184,7 +202,9 @@ td.ant{text-align:center;font-weight:700}
       </div>
     </div>
 
+    <p class="melding" id="pl-msg" role="status"></p>
     <section id="p-bios" aria-labelledby="f-bios">
+      <div class="kort tl" id="tidslinje"></div>
       <p class="biskop"><b>Julebord på Bios Café, tirsdag 15. desember kl. 17.00.</b> Påmeldt gjennom Polar Arena Land Trust.</p>
       <p id="bios-tall" role="status"></p>
       <div class="grupper" id="grupper"></div>
@@ -197,6 +217,27 @@ td.ant{text-align:center;font-weight:700}
         <thead><tr><th class="nr">#</th><th>Kom</th><th>Navn</th><th>Antall</th><th>Bedrift, lag, bosted</th><th>Mobil</th></tr></thead>
         <tbody id="dor-rader"></tbody>
       </table></div>
+    </section>
+
+    <section id="p-svar" aria-labelledby="f-svar" hidden>
+      <p class="liten hjelp">Lim inn navnene til de du har invitert, ett navn per linje. Listen blir bare på denne enheten og sendes ikke til noen. Siden viser hvem som ikke har meldt seg på ennå. Er flere invitert på samme påmelding, kan de stå som «mangler svar» selv om en annen har meldt dem på.</p>
+      <textarea id="inv-tekst" rows="6" placeholder="Ett navn per linje" aria-label="Invitert-liste"></textarea>
+      <div class="knapprad"><button class="knapp" id="inv-lagre" type="button">Sjekk listen</button><button class="knapp lys" id="inv-purr" type="button">Kopier påminnelse</button><button class="knapp lys" id="inv-tom" type="button">Fjern listen</button></div>
+      <p id="inv-tall" role="status"></p>
+      <div class="grupper" id="inv-lister"></div>
+    </section>
+
+    <section id="p-les" aria-labelledby="f-les" hidden>
+      <p class="liten hjelp">Ferdig tekst til å lese opp når gjestene har kommet. Trykk fullskjerm og legg telefonen eller PC-en foran deg.</p>
+      <div class="knapprad"><label class="liten" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="les-kun"> Bare de som er krysset av som kommet</label><button class="knapp gull" id="les-full" type="button">Fullskjerm</button></div>
+      <div class="les" id="les-boks"></div>
+    </section>
+
+    <section id="p-etter" aria-labelledby="f-etter" hidden>
+      <p class="liten hjelp">Ferdig takkemelding til gjestene. Tallene bygger på de som er krysset av som kommet, eller alle påmeldte hvis ingen er krysset av. Rediger teksten fritt før du kopierer.</p>
+      <textarea id="takk" rows="9" aria-label="Takkemelding"></textarea>
+      <div class="knapprad"><button class="knapp" id="takk-kopier" type="button">Kopier takkemelding</button></div>
+      <p class="liten">Husk å slette påmeldingene etter arrangementet, slik samtykket lover (senest <span id="slettedato"></span>).</p>
     </section>
 
     <section id="alle" aria-labelledby="f-alle" hidden>
@@ -216,7 +257,8 @@ td.ant{text-align:center;font-weight:700}
 
 <script src="supabase-public.js"></script>
 <script>
-const MAKS = 60;
+const A = {tittel:"Julebord på Bios", sted:"Bios Café", dato:"tirsdag 15. desember", frist:"mandag 14. desember kl. 14.00", slettedato:"15. januar 2027"};
+let MAKS = 60;
 const FRIST = new Date("2026-12-14T14:00:00+01:00");
 const FEST = new Date("2026-12-15T17:00:00+01:00");
 const $ = id => document.getElementById(id);
@@ -313,23 +355,88 @@ function tegnHilsner(){
   $("hilsen-liste").innerHTML = hs.length ? hs.map(r => '<div class="hilsen"><q>' + esc(r.hilsen) + "</q><cite>" + esc(r.navn) + (r.tilhorighet ? ", " + esc(r.tilhorighet) : "") + "</cite></div>").join("") : '<p class="tom">Ingen hilsener ennå.</p>';
 }
 
-function tegn(){ tegnTall(); tegnBios(); tegnDor(); tegnAlle(); tegnHilsner(); }
+function norm(t){ return (t || "").toLowerCase().replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim(); }
+function samme(a, b){
+  const x = norm(a), y = norm(b); if(!x || !y) return false; if(x === y) return true;
+  const tx = x.split(" "), ty = y.split(" ");
+  return (tx.length >= 2 && tx.every(t => ty.includes(t))) || (ty.length >= 2 && ty.every(t => tx.includes(t)));
+}
+const oslo = t => new Date(t).toLocaleDateString("sv-SE", {timeZone:"Europe/Oslo"});
+function tegnTidslinje(){
+  const el = $("tidslinje");
+  if(!rader.length){ el.innerHTML = "<h3>Fyllingsgrad over tid</h3><p class=\"liten\">Vises når første påmelding kommer inn.</p>"; return; }
+  const perDag = {}; for(const r of rader){ const d = oslo(r.opprettet); perDag[d] = (perDag[d] || 0) + (Number(r.antall) || 0); }
+  const dager = []; let d0 = new Date(Object.keys(perDag).sort()[0] + "T12:00:00"); const slutt = new Date(oslo(Date.now()) + "T12:00:00");
+  for(let d = d0; d <= slutt; d = new Date(d.getTime() + 86400000)) dager.push(d.toLocaleDateString("sv-SE"));
+  if(dager.length < 2) dager.push(new Date(d0.getTime() + 86400000).toLocaleDateString("sv-SE"));
+  let kum = 0; const pts = dager.map(k => ({k, n: perDag[k] || 0, kum: (kum += (perDag[k] || 0))}));
+  const W = 600, H = 150, L = 30, B = 22, T = 8, R = 8, bredde = (W - L - R) / pts.length;
+  const y = v => T + (H - T - B) * (1 - Math.min(1, v / MAKS));
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Antall påmeldte personer per dag og samlet, av ' + MAKS + ' plasser">';
+  svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(MAKS) + '" y2="' + y(MAKS) + '" stroke="#b8322b" stroke-dasharray="4 4"/><text x="' + L + '" y="' + (y(MAKS) - 2) + '" font-size="9" fill="#b8322b">' + MAKS + ' plasser</text>';
+  pts.forEach((p, i) => { const x = L + i * bredde + bredde * .15, h = (H - T - B) * Math.min(1, p.n / MAKS);
+    svg += '<rect x="' + x + '" y="' + (H - B - h) + '" width="' + bredde * .7 + '" height="' + h + '" fill="#e8b04b" rx="2"/>'; });
+  svg += '<polyline fill="none" stroke="#1d4a3c" stroke-width="2.5" points="' + pts.map((p, i) => (L + i * bredde + bredde / 2) + ',' + y(p.kum)).join(" ") + '"/>';
+  const siste = pts[pts.length - 1];
+  svg += '<text x="' + (L + (pts.length - 1) * bredde + bredde / 2) + '" y="' + (y(siste.kum) - 5) + '" font-size="10" font-weight="700" text-anchor="end" fill="#1d4a3c">' + siste.kum + '</text>';
+  const merk = k => { const [, m, dd] = k.split("-"); return Number(dd) + "." + Number(m) + "."; };
+  const steg = Math.max(1, Math.ceil(pts.length / 8));
+  pts.forEach((p, i) => { if(i % steg === 0 || i === pts.length - 1) svg += '<text x="' + (L + i * bredde + bredde / 2) + '" y="' + (H - 6) + '" font-size="9" text-anchor="middle" fill="#55625c">' + merk(p.k) + '</text>'; });
+  svg += '</svg>';
+  const igjen = Math.max(0, MAKS - sum(rader)), sist3 = pts.slice(-3), snitt = sist3.reduce((t, p) => t + p.n, 0) / sist3.length;
+  let tempo = "Gule søyler er personer påmeldt per dag, den grønne linjen er samlet antall.";
+  if(igjen === 0) tempo += " Fullt.";
+  else if(snitt > 0 && pts.length >= 2){ const dagerTilFull = Math.ceil(igjen / snitt), dagerTilFrist = (FRIST - Date.now()) / 86400000;
+    tempo += " Anslag med snittet siste " + sist3.length + " dager (" + (Math.round(snitt * 10) / 10).toString().replace(".", ",") + " personer per dag): " + (dagerTilFull <= dagerTilFrist ? "fullt om ca. " + dagerTilFull + (dagerTilFull === 1 ? " dag." : " dager.") : "ikke fullt før fristen."); }
+  el.innerHTML = "<h3>Fyllingsgrad over tid</h3>" + svg + '<p class="liten">' + tempo + "</p>";
+}
+function tegnSvar(){
+  let inv = []; try{ inv = JSON.parse(localStorage.getItem("jb-invitert") || "[]"); }catch(e){}
+  if(DEMO && !inv.length) inv = ["Anita Eksempel","Bjørn Prøvesen","Dag Fiktiv","Pia Savnet","Rolf Utenfor","Sonja Venter"];
+  const box = $("inv-lister");
+  if(document.activeElement !== $("inv-tekst") && !$("inv-tekst").value) $("inv-tekst").value = inv.join("\n");
+  if(!inv.length){ $("inv-tall").textContent = "Ingen liste lagt inn ennå."; box.innerHTML = ""; return; }
+  const mangler = inv.filter(n => !rader.some(r => samme(n, r.navn)));
+  const utenfor = rader.filter(r => !inv.some(n => samme(n, r.navn)));
+  $("inv-tall").textContent = inv.length + " invitert, " + (inv.length - mangler.length) + " har svart, " + mangler.length + " mangler svar.";
+  box.innerHTML = '<div class="gruppe"><h3>Mangler svar<small>' + mangler.length + '</small></h3><ul>' + (mangler.length ? mangler.map(n => "<li>" + esc(n) + "</li>").join("") : "<li>Alle har svart.</li>") + '</ul></div>'
+    + '<div class="gruppe"><h3>Påmeldt, ikke på listen din<small>' + utenfor.length + '</small></h3><ul>' + (utenfor.length ? utenfor.map(r => "<li>" + esc(r.navn) + "</li>").join("") : "<li>Ingen.</li>") + '</ul></div>';
+}
+function tegnLes(){
+  const kun = $("les-kun").checked, liste = kun ? rader.filter(r => kommet.has(r.telefon)) : rader, g = {};
+  for(const r of liste) (g[gruppeNavn(r)] = g[gruppeNavn(r)] || []).push(r);
+  const navn = Object.keys(g).sort((a, b) => a.localeCompare(b, "nb"));
+  const pers = sum(liste);
+  $("les-boks").innerHTML = "<h2>Velkommen til " + esc(A.tittel.toLowerCase().replace(/ på .*/, "")) + " på " + esc(A.sted) + "!</h2>" +
+    (liste.length ? "<p>I kveld er vi " + pers + " personer.</p>" + navn.map(n => "<p><b>" + (n.startsWith("Uten bedrift") ? "Og så de som kommer privat" : esc(n)) + ":</b> " + sorter(g[n]).map(r => esc(r.navn) + (r.antall > 1 ? " (+" + (r.antall - 1) + ")" : "")).join(", ") + ".</p>").join("") + "<p>Dere er hjertelig velkommen. Fint at dere kom!</p>"
+      : "<p>" + (kun ? "Ingen er krysset av som kommet ennå. Kryss av i fanen Dørliste." : "Ingen påmeldinger ennå.") + "</p>");
+}
+let takkRedigert = false;
+function tegnEtter(){
+  $("slettedato").textContent = A.slettedato;
+  if(takkRedigert) return;
+  const kom = rader.filter(r => kommet.has(r.telefon)), liste = kom.length ? kom : rader, pers = sum(liste), g = new Set(liste.map(gruppeNavn)).size;
+  $("takk").value = "Takk for en fin kveld på " + A.sted + "!\n\nVi var " + pers + " personer" + (g > 1 ? " fra " + g + " ulike bedrifter, lag og steder" : "") + ", og det ble en kveld med mye bra å ta med seg.\n\nHa en fin juletid. Vi håper å se dere igjen!\n\nHilsen arrangørene";
+}
+function tegn(){ tegnTall(); tegnTidslinje(); tegnBios(); tegnDor(); tegnSvar(); tegnLes(); tegnEtter(); tegnAlle(); tegnHilsner();
+  if(document.activeElement !== $("pl")) $("pl").value = MAKS; }
 
 function velgFane(f){
   fane = f;
   document.querySelectorAll(".fane").forEach(b => b.setAttribute("aria-selected", String(b.dataset.fane === f)));
   $("p-bios").hidden = f !== "bios"; $("p-dor").hidden = f !== "dor"; $("alle").hidden = f !== "alle"; $("hilsner").hidden = f !== "hilsner";
+  $("p-svar").hidden = f !== "svar"; $("p-les").hidden = f !== "les"; $("p-etter").hidden = f !== "etter";
 }
 
 const DEMO = decodeURIComponent(location.hash.slice(1)).trim().toLowerCase() === "demo";
 function demoData(){
   const n = [["Anita Eksempel","Nordreisa Fiskelag",2],["Bjørn Prøvesen","Nordreisa Fiskelag",1],["Camilla Demo","Motvind Troms",1],["Dag Fiktiv","Motvind Troms",1],["Eva Mock","Sandnes Fjord Camping",2],["Frode Test","Sandnes Fjord Camping",1],["Grete Demo","",1],["Hans Eksempel","Bios Café-venner",3],["Ida Prøve","Storslett Næringsforening",2],["Jon Fiktiv","Storslett Næringsforening",1],["Kari Mock","Motvind Troms",1],["Leif Demo","",1],["Mona Test","Nordreisa Fiskelag",2],["Nils Eksempel","Bios Café-venner",1],["Oda Prøve","Sandnes Fjord Camping",1]];
-  return {ok:true, apninger:212, rader:n.map((x,i) => ({navn:x[0], telefon:"DEMO"+i, epost:i%2?"navn@eksempel.no":null, tilhorighet:x[1]||null, antall:x[2], hilsen:i%4===0?"Gleder meg! Hilsen "+x[0].split(" ")[0]:null}))};
+  return {ok:true, apninger:212, rader:n.map((x,i) => ({navn:x[0], telefon:"DEMO"+i, epost:i%2?"navn@eksempel.no":null, tilhorighet:x[1]||null, antall:x[2], hilsen:i%4===0?"Gleder meg! Hilsen "+x[0].split(" ")[0]:null, opprettet:new Date(Date.now() - Math.max(0, 5 - Math.floor(i / 3)) * 86400000 - i * 3600000).toISOString()}))};
 }
 async function hent(){
   const d = DEMO ? demoData() : await rpc("julebord_bios_liste", {p_kode: kode});
   if(!d.ok) return false;
-  rader = d.rader || []; apninger = d.apninger ?? 0;
+  rader = d.rader || []; apninger = d.apninger ?? 0; if(d.plasser) MAKS = d.plasser;
   if(DEMO){ status = {igjen: Math.max(0, MAKS - sum(rader)), stengt:false}; document.querySelector(".topp p").insertAdjacentHTML("afterend", '<span class="demo-merke">DEMO: eksempeldata, ingen ekte personer</span>'); }
   else try{ status = await rpc("julebord_bios_status", {}); }catch(e){ status = null; }
   tegn();
@@ -354,6 +461,32 @@ async function apne(k){
 }
 
 $("laas").addEventListener("submit", e => { e.preventDefault(); apne($("kode").value.trim()); });
+$("pl-lagre").onclick = async () => {
+  const v = parseInt($("pl").value, 10), m = $("pl-msg");
+  if(!(v >= 1 && v <= 500)){ m.textContent = "Skriv et tall mellom 1 og 500."; return; }
+  if(DEMO){ MAKS = v; tegn(); m.textContent = "Demo: plasser satt til " + v + " (lagres ikke)."; return; }
+  m.textContent = "Lagrer ...";
+  try{
+    const d = await rpc("julebord_bios_sett_plasser", {p_kode: kode, p_antall: v});
+    if(d.ok){ MAKS = d.plasser; tegn(); m.textContent = "Plasser satt til " + d.plasser + ". Påmeldingssiden bruker tallet med en gang."; }
+    else if(d.feil === "under_pameldt") m.textContent = "Det er alt " + d.pameldt + " påmeldt. Velg " + d.pameldt + " eller flere.";
+    else if(d.feil === "kode") m.textContent = "Koden ble ikke godtatt.";
+    else m.textContent = "Tallet ble ikke godtatt.";
+  }catch(e){ m.textContent = "Fikk ikke lagret. Er databasen oppdatert? Prøv igjen."; }
+};
+$("inv-lagre").onclick = () => { const l = $("inv-tekst").value.split(/\n/).map(x => x.trim()).filter(Boolean); try{ localStorage.setItem("jb-invitert", JSON.stringify(l)); }catch(e){} tegnSvar(); };
+$("inv-tom").onclick = () => { try{ localStorage.removeItem("jb-invitert"); }catch(e){} $("inv-tekst").value = ""; tegnSvar(); };
+$("inv-purr").onclick = async () => {
+  let inv = []; try{ inv = JSON.parse(localStorage.getItem("jb-invitert") || "[]"); }catch(e){} if(DEMO && !inv.length) inv = ["Pia Savnet","Rolf Utenfor","Sonja Venter"];
+  const mangler = inv.filter(n => !rader.some(r => samme(n, r.navn)));
+  const t = "Hei! Vi savner svar på påmeldingen til " + A.tittel.toLowerCase() + ", " + A.dato + ". Påmeldingsfristen er " + A.frist + ". Lenken til påmeldingen finner du i invitasjonen din.\n\nMangler svar (" + mangler.length + "): " + mangler.join(", ");
+  try{ await navigator.clipboard.writeText(t); $("inv-purr").textContent = "Kopiert ✔"; }catch(e){ window.prompt("Kopier teksten:", t); }
+  setTimeout(() => { $("inv-purr").textContent = "Kopier påminnelse"; }, 2500);
+};
+$("les-kun").onchange = tegnLes;
+$("les-full").onclick = () => { const b = $("les-boks"); (b.requestFullscreen ? b.requestFullscreen() : Promise.reject()).catch(() => {}); };
+$("takk").addEventListener("input", () => { takkRedigert = true; });
+$("takk-kopier").onclick = async () => { try{ await navigator.clipboard.writeText($("takk").value); $("takk-kopier").textContent = "Kopiert ✔"; }catch(e){ window.prompt("Kopier teksten:", $("takk").value); } setTimeout(() => { $("takk-kopier").textContent = "Kopier takkemelding"; }, 2500); };
 $("oppd").onclick = () => hent().catch(() => { $("oppdatert").textContent = "Fikk ikke hentet listen. Prøv igjen."; });
 $("sok").addEventListener("input", () => { tegnBios(); tegnDor(); tegnAlle(); tegnHilsner(); });
 document.querySelector(".faner").addEventListener("click", e => { const b = e.target.closest(".fane"); if(b) velgFane(b.dataset.fane); });
@@ -361,7 +494,7 @@ $("dor-rader").addEventListener("click", e => {
   const b = e.target.closest("[data-kom]"); if(!b) return;
   const t = b.dataset.kom; kommet.has(t) ? kommet.delete(t) : kommet.add(t);
   try{ localStorage.setItem("jb-kommet", JSON.stringify([...kommet])); }catch(e){}
-  tegnDor();
+  tegnDor(); tegnLes(); tegnEtter();
 });
 $("skriv").onclick = () => {
   const dor = fane === "dor";
