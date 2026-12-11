@@ -42,6 +42,11 @@ input[type=password],input[type=search]{width:100%;padding:11px 14px;border:1.5p
 .knapp.gull:hover{background:#f5d58a}
 
 /* Store tall */
+.behov{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:18px 0 0}
+.behov > div{background:#fff;border:1px dashed var(--gull);border-radius:14px;padding:12px 16px}
+.behov b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.05rem}
+.behov span{color:var(--dempet);font-size:.9rem}
+.demo-merke{display:inline-block;background:var(--gull);color:var(--natt);font-weight:700;border-radius:999px;padding:3px 12px;font-size:.78rem;margin-top:8px}
 .tall{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 14px}
 .tall > div{background:var(--papir);border:1px solid var(--linje);border-radius:16px;padding:14px 16px}
 .tall b{display:block;font-family:Fraunces,Georgia,serif;font-size:2.2rem;line-height:1.05;color:var(--natt)}
@@ -145,6 +150,10 @@ td.ant{text-align:center;font-weight:700}
   </form>
 
   <section id="innhold" hidden>
+    <div class="behov" id="behov">
+      <div><b>Du som arrangerer</b><span>Kvelden før: se hvem som kommer, fra hvilket sted, og send en ferdig oversikt til Bios med ett klikk. I døra: dørliste i lomma eller på papir, ett trykk per gjest.</span></div>
+      <div><b>Du som vurderer et slikt oppsett</b><span>Dette er en ekte arrangørside fra et ekte arrangement. Med demo-lenken ser du den med eksempeldata, slik at du ser hvordan den fungerer med navn i listen.</span></div>
+    </div>
     <div class="tall" id="tall">
       <div class="stor" id="kort-stor">
         <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bak" cx="50" cy="50" r="42"/><circle class="fram" id="ring" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/></svg>
@@ -169,6 +178,7 @@ td.ant{text-align:center;font-weight:700}
       <div class="sok"><label for="sok" class="liten" style="display:none">Søk</label><input id="sok" type="search" placeholder="Søk navn, mobil, bedrift eller lag" autocomplete="off" aria-label="Søk i påmeldte"></div>
       <div class="hoyre">
         <button class="knapp lys" id="oppd" type="button">Oppdater</button>
+        <button class="knapp lys" id="kopier" type="button">Kopier oversikt til Bios</button>
         <button class="knapp lys" id="csv" type="button">Last ned til Excel</button>
         <button class="knapp gull" id="skriv" type="button">Skriv ut</button>
       </div>
@@ -232,7 +242,7 @@ function treff(r){
   if(!q) return true;
   return [r.navn, r.telefon, r.epost, r.tilhorighet, r.hilsen].some(v => (v || "").toLowerCase().includes(q));
 }
-const erNy = r => sistSett !== null && !sistSett.has(r.telefon);
+const erNy = r => !DEMO && sistSett !== null && !sistSett.has(r.telefon);
 
 function nedtelling(til){
   const ms = til - Date.now();
@@ -311,14 +321,20 @@ function velgFane(f){
   $("p-bios").hidden = f !== "bios"; $("p-dor").hidden = f !== "dor"; $("alle").hidden = f !== "alle"; $("hilsner").hidden = f !== "hilsner";
 }
 
+const DEMO = decodeURIComponent(location.hash.slice(1)).trim().toLowerCase() === "demo";
+function demoData(){
+  const n = [["Anita Eksempel","Nordreisa Fiskelag",2],["Bjørn Prøvesen","Nordreisa Fiskelag",1],["Camilla Demo","Motvind Troms",1],["Dag Fiktiv","Motvind Troms",1],["Eva Mock","Sandnes Fjord Camping",2],["Frode Test","Sandnes Fjord Camping",1],["Grete Demo","",1],["Hans Eksempel","Bios Café-venner",3],["Ida Prøve","Storslett Næringsforening",2],["Jon Fiktiv","Storslett Næringsforening",1],["Kari Mock","Motvind Troms",1],["Leif Demo","",1],["Mona Test","Nordreisa Fiskelag",2],["Nils Eksempel","Bios Café-venner",1],["Oda Prøve","Sandnes Fjord Camping",1]];
+  return {ok:true, apninger:212, rader:n.map((x,i) => ({navn:x[0], telefon:"DEMO"+i, epost:i%2?"navn@eksempel.no":null, tilhorighet:x[1]||null, antall:x[2], hilsen:i%4===0?"Gleder meg! Hilsen "+x[0].split(" ")[0]:null}))};
+}
 async function hent(){
-  const d = await rpc("julebord_bios_liste", {p_kode: kode});
+  const d = DEMO ? demoData() : await rpc("julebord_bios_liste", {p_kode: kode});
   if(!d.ok) return false;
   rader = d.rader || []; apninger = d.apninger ?? 0;
-  try{ status = await rpc("julebord_bios_status", {}); }catch(e){ status = null; }
+  if(DEMO){ status = {igjen: Math.max(0, MAKS - sum(rader)), stengt:false}; document.querySelector(".topp p").insertAdjacentHTML("afterend", '<span class="demo-merke">DEMO: eksempeldata, ingen ekte personer</span>'); }
+  else try{ status = await rpc("julebord_bios_status", {}); }catch(e){ status = null; }
   tegn();
   $("oppdatert").textContent = "Sist oppdatert " + new Date().toLocaleTimeString("nb-NO", {timeZone:"Europe/Oslo"}) + ". Listen oppdateres av seg selv hvert minutt mens siden er åpen.";
-  try{ localStorage.setItem("jb-sett", JSON.stringify(rader.map(r => r.telefon))); }catch(e){}
+  if(!DEMO) try{ localStorage.setItem("jb-sett", JSON.stringify(rader.map(r => r.telefon))); }catch(e){}
   return true;
 }
 
@@ -354,6 +370,15 @@ $("skriv").onclick = () => {
   window.print();
 };
 window.addEventListener("afterprint", () => document.body.classList.remove("pr-dor", "pr-bios"));
+$("kopier").onclick = async () => {
+  const g = {}; for(const r of rader) (g[gruppeNavn(r)] = g[gruppeNavn(r)] || []).push(r);
+  const linjer = ["Julebord på Bios Café, tirsdag 15. desember kl. 17.00.", "Påmeldt så langt: " + sum(rader) + " personer (" + rader.length + " påmeldinger), maks " + MAKS + ".", ""]
+    .concat(Object.keys(g).sort((a, b) => a.localeCompare(b, "nb")).map(n => n + ": " + sum(g[n]) + " (" + sorter(g[n]).map(r => r.navn + (r.antall > 1 ? " +" + (r.antall - 1) : "")).join(", ") + ")"));
+  const tekst = linjer.join("\n");
+  try{ await navigator.clipboard.writeText(tekst); $("kopier").textContent = "Kopiert ✔"; }
+  catch(e){ window.prompt("Kopier teksten:", tekst); }
+  setTimeout(() => { $("kopier").textContent = "Kopier oversikt til Bios"; }, 2500);
+};
 $("csv").onclick = () => {
   const q = v => '"' + (v ?? "").toString().replace(/"/g, '""') + '"';
   const hode = ["Nr", "Navn", "Mobil", "E-post", "Antall", "Bedrift, lag, bosted", "Hilsen"];
@@ -365,7 +390,8 @@ $("csv").onclick = () => {
 
 // Koden kommer fra lenken (etter #), som før. Den sendes aldri til en tjener.
 const lenkeKode = decodeURIComponent(location.hash.slice(1)).trim();
-if(lenkeKode){ $("laas").hidden = true; apne(lenkeKode); }
+if(DEMO){ $("laas").hidden = true; apne("demo"); }
+else if(lenkeKode){ $("laas").hidden = true; apne(lenkeKode); }
 </script>
 </body>
 </html>
