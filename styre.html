@@ -3,116 +3,369 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Påmeldte til julebordet 15. desember</title>
+<meta name="robots" content="noindex, nofollow">
+<title>Arrangørside: julebord på Bios 15. desember</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;padding:20px 16px;font:16px/1.5 system-ui,sans-serif;background:#fbf8f1;color:#1b2420}
-main{max-width:900px;margin:0 auto}
-h1{font-size:1.6rem;margin:0 0 12px}
-.tall{font-size:1.2rem;font-weight:700;margin:0 0 16px}
-input,button{font:inherit;padding:10px 14px;border-radius:10px;border:1.5px solid #8f8778}
-button{background:#1d4a3c;color:#fff;border-color:#1d4a3c;cursor:pointer}
-.rull{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:#fff}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #dcd6c8;vertical-align:top}
-button.sek{background:#fff;color:#1d4a3c}
-.verktoy{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
-.verktoy[hidden],#bios[hidden]{display:none}
-.gruppe{background:#fff;border:1px solid #dcd6c8;border-radius:10px;padding:10px 14px;margin:0 0 10px;break-inside:avoid}
-.gruppe h3{margin:0 0 4px;font-size:1.05rem}
+:root{--natt:#0d1f1a;--gran:#1d4a3c;--gran2:#347a5f;--gull:#e8b04b;--gull2:#ffe3a3;--rod:#b8322b;--sno:#fbf8f1;--papir:#fffdf8;--blekk:#1b2420;--dempet:#55625c;--linje:#dcd6c8;--feil:#b3261e}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{margin:0;background:var(--sno);color:var(--blekk);font:15px/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gull);outline-offset:2px}
+
+/* Toppfelt: samme stemning som invitasjonen */
+.topp{position:relative;color:#fff;padding:26px 16px 30px;
+  background:radial-gradient(900px 380px at 50% -20%,rgba(232,176,75,.30),transparent 60%),
+             radial-gradient(600px 300px at 12% 30%,rgba(80,190,150,.20),transparent 60%),
+             radial-gradient(600px 300px at 92% 40%,rgba(184,50,43,.22),transparent 60%),var(--natt)}
+.topp .inn{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.topp img{width:96px;height:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}
+.topp .merke{display:inline-block;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;color:var(--gull2);margin-bottom:4px}
+.topp h1{font-size:clamp(1.5rem,4.5vw,2.4rem);line-height:1.1;font-weight:800}
+.topp p{margin:6px 0 0;color:#c5d3cc}
+
+.kort{background:var(--papir);border:1px solid var(--linje);border-radius:16px;padding:18px}
+.logg{max-width:420px;margin:34px auto}
+.logg label{display:block;font-weight:600;margin-bottom:6px}
+input[type=password],input[type=search]{width:100%;padding:11px 14px;border:1.5px solid #8f8778;border-radius:12px;background:#fff;color:var(--blekk)}
+.feil{color:var(--feil);min-height:1.3em;margin:8px 0 0}
+.knapp{background:var(--gran);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;white-space:nowrap}
+.knapp:hover{background:#17392e}
+.knapp.lys{background:#fff;color:var(--gran);border:1.5px solid var(--gran)}
+.knapp.lys:hover{background:#eef6f1}
+.knapp.gull{background:var(--gull);color:var(--natt)}
+.knapp.gull:hover{background:#f5d58a}
+
+/* Store tall */
+.tall{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 14px}
+.tall > div{background:var(--papir);border:1px solid var(--linje);border-radius:16px;padding:14px 16px}
+.tall b{display:block;font-family:Fraunces,Georgia,serif;font-size:2.2rem;line-height:1.05;color:var(--natt)}
+.tall span{color:var(--dempet);font-size:.85rem}
+.tall .stor{grid-column:span 2;display:flex;align-items:center;gap:16px;background:var(--gran);border-color:var(--gran);color:#fff}
+.tall .stor b,.tall .stor span{color:#fff}
+.tall .stor b{font-size:3.2rem}
+.tall .frist{background:#fff4e0;border-color:#efd8a8}
+.tall .fest{background:#eef6f1;border-color:#bfd9cb}
+.tall .fullt{background:var(--rod);border-color:var(--rod)}
+.tall .nye{background:#fff4e0;border-color:#efd8a8}
+.ring{width:96px;height:96px;flex:none}
+.ring circle{fill:none;stroke-width:10}
+.ring .bak{stroke:rgba(255,255,255,.22)}
+.ring .fram{stroke:var(--gull);stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+@media (max-width:560px){.tall .stor{grid-column:1/-1}}
+
+/* Verktøylinje */
+.verktoy{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.faner{display:flex;flex-wrap:wrap;gap:6px}
+.fane{background:#fff;color:var(--gran);border:1.5px solid var(--gran);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}
+.fane[aria-selected=true]{background:var(--gran);color:#fff}
+.verktoy .sok{flex:1 1 220px;max-width:340px}
+.verktoy .hoyre{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+@media (max-width:760px){.verktoy .hoyre{margin-left:0}}
+.oppdatert{color:var(--dempet);font-size:.82rem;margin:6px 0 0}
+
+/* Oversikt til Bios: grupper */
+.grupper{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.gruppe{background:#fff;border:1px solid var(--linje);border-left:5px solid var(--gull);border-radius:12px;padding:12px 14px;break-inside:avoid}
+.gruppe h3{font-size:1.1rem;margin-bottom:4px}
+.gruppe h3 small{font:600 .8rem Inter,sans-serif;color:var(--dempet);margin-left:4px}
 .gruppe ul{margin:4px 0 0;padding-left:20px}
+.merk-ny{display:inline-block;background:var(--gull);color:var(--natt);font-size:.7rem;font-weight:700;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle}
 .biskop{display:none}
+
+/* Tabeller */
+.rull{overflow-x:auto;background:#fff;border:1px solid var(--linje);border-radius:12px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--linje);vertical-align:top}
+th{background:#f1ece0;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--dempet)}
+tr:last-child td{border-bottom:0}
+td.nr,th.nr{width:44px;color:var(--dempet)}
+td.ant{text-align:center;font-weight:700}
+.kom{background:#fff;color:var(--gran);border:1.5px solid #9fc2b1;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.kom[aria-pressed=true]{background:var(--gran);color:#fff;border-color:var(--gran)}
+.pbox{display:none}
+.tom{padding:16px;color:var(--dempet)}
+
+/* Hilsner */
+.hilsener{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.hilsen{background:#fff;border:1px solid var(--linje);border-radius:14px;padding:14px 16px}
+.hilsen q{display:block;font-family:Fraunces,Georgia,serif;font-size:1.05rem;line-height:1.4;quotes:none}
+.hilsen cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--dempet)}
+
+.liten{font-size:.85rem;color:var(--dempet)}
+[hidden]{display:none!important}
+
+/* Utskrift */
+#dl-topp{display:none}
 @media print{
-  body{background:#fff;padding:0}
-  form,.verktoy,.rull,#tall{display:none!important}
-  #bios{display:block!important}
-  .biskop{display:block}
+  @page{margin:12mm}
+  body{background:#fff;font-size:11pt}
+  .topp,.tall,.verktoy,.oppdatert,.logg,#hilsner,#alle,.hjelp{display:none!important}
+  main{padding:0;max-width:none}
+  body.pr-bios #p-dor{display:none!important}
+  body.pr-dor #p-bios{display:none!important}
+  body.pr-bios #p-bios{display:block!important}
+  body.pr-dor #p-dor{display:block!important}
+  .biskop{display:block;margin:0 0 8px}
+  #dl-topp{display:block;margin:0 0 8px}
+  #dl-topp h1{font-size:16pt;color:#000}
+  .gruppe{border:1px solid #888;border-left:4px solid #888}
+  .merk-ny{display:none}
+  .rull{border:0;border-radius:0;overflow:visible}
+  th,td{border:1px solid #888;padding:5px 6px}
+  th{background:#eee;font-size:9pt}
+  tr{break-inside:avoid}
+  .kom{display:none}
+  .pbox{display:inline;font-size:14pt}
+  tr.blank td{height:9mm}
 }
 </style>
 </head>
 <body>
-<main>
-  <h1>Påmeldte til julebordet 15. desember</h1>
-  <form id="laas"><label for="kode">Arrangørkode</label> <input id="kode" type="password" autocomplete="off"> <button>Vis listen</button></form>
-  <p class="tall" id="tall" role="status"></p>
-  <div class="verktoy" id="verktoy" hidden>
-    <button type="button" id="visBios">Oversikt til Bios</button>
-    <button type="button" class="sek" id="visAlt">Hele listen</button>
-    <button type="button" class="sek" id="skrivUt">Skriv ut oversikten til Bios</button>
+<header class="topp"><div class="inn">
+  <img src="palt-logo.png" alt="">
+  <div>
+    <span class="merke">Arrangørside · kun for arrangører</span>
+    <h1>Julebord på Bios</h1>
+    <p>Tirsdag 15. desember 2026 kl. 17.00 · Bios Café</p>
   </div>
-  <section id="bios" hidden>
-    <p class="biskop"><b>Julebord på Bios Café, tirsdag 15. desember kl. 17.00.</b> Påmeldt gjennom Polar Arena Land Trust.</p>
-    <p id="biosTall" role="status"></p>
-    <div id="grupper"></div>
+</div></header>
+
+<main>
+  <form class="kort logg" id="laas">
+    <label for="kode">Arrangørkode</label>
+    <input id="kode" type="password" autocomplete="off" required>
+    <p class="feil" id="feil" role="alert"></p>
+    <button class="knapp" type="submit">Vis påmeldte</button>
+  </form>
+
+  <section id="innhold" hidden>
+    <div class="tall" id="tall">
+      <div class="stor" id="kort-stor">
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bak" cx="50" cy="50" r="42"/><circle class="fram" id="ring" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/></svg>
+        <div><b id="t-personer">0</b><span id="t-personer-tekst">personer av 60 plasser</span></div>
+      </div>
+      <div id="kort-igjen"><b id="t-igjen">60</b><span>plasser igjen</span></div>
+      <div><b id="t-pam">0</b><span>påmeldinger</span></div>
+      <div><b id="t-grupper">0</b><span>bedrifter, lag og steder</span></div>
+      <div class="frist"><b id="t-frist">-</b><span id="t-frist-tekst">til påmeldingsfristen mandag 14. desember kl. 14.00</span></div>
+      <div class="fest"><b id="t-fest">-</b><span>til festen tirsdag 15. desember kl. 17.00</span></div>
+      <div class="nye" id="kort-nye" hidden><b id="t-nye">0</b><span>nye siden du sist så listen</span></div>
+      <div><b id="t-apn">0</b><span>ganger invitasjonen er åpnet</span></div>
+    </div>
+
+    <div class="verktoy">
+      <div class="faner" role="tablist" aria-label="Visning">
+        <button class="fane" role="tab" id="f-bios" data-fane="bios" aria-selected="true">Oversikt til Bios</button>
+        <button class="fane" role="tab" id="f-dor" data-fane="dor" aria-selected="false">Dørliste</button>
+        <button class="fane" role="tab" id="f-alle" data-fane="alle" aria-selected="false">Alle påmeldte</button>
+        <button class="fane" role="tab" id="f-hils" data-fane="hilsner" aria-selected="false">Hilsner</button>
+      </div>
+      <div class="sok"><label for="sok" class="liten" style="display:none">Søk</label><input id="sok" type="search" placeholder="Søk navn, mobil, bedrift eller lag" autocomplete="off" aria-label="Søk i påmeldte"></div>
+      <div class="hoyre">
+        <button class="knapp lys" id="oppd" type="button">Oppdater</button>
+        <button class="knapp lys" id="csv" type="button">Last ned til Excel</button>
+        <button class="knapp gull" id="skriv" type="button">Skriv ut</button>
+      </div>
+    </div>
+
+    <section id="p-bios" aria-labelledby="f-bios">
+      <p class="biskop"><b>Julebord på Bios Café, tirsdag 15. desember kl. 17.00.</b> Påmeldt gjennom Polar Arena Land Trust.</p>
+      <p id="bios-tall" role="status"></p>
+      <div class="grupper" id="grupper"></div>
+    </section>
+
+    <section id="p-dor" aria-labelledby="f-dor" hidden>
+      <div id="dl-topp"><h1>Dørliste: julebord på Bios</h1><p id="dl-tall"></p></div>
+      <p class="liten hjelp">Trykk «Kom» når gjesten dukker opp. Avkrysningen lagres bare på denne enheten og sendes ikke til noen. Ved utskrift får du en dørliste med ruter og tomme linjer til de som kommer uten påmelding.</p>
+      <div class="rull"><table>
+        <thead><tr><th class="nr">#</th><th>Kom</th><th>Navn</th><th>Antall</th><th>Bedrift, lag, bosted</th><th>Mobil</th></tr></thead>
+        <tbody id="dor-rader"></tbody>
+      </table></div>
+    </section>
+
+    <section id="alle" aria-labelledby="f-alle" hidden>
+      <div class="rull"><table>
+        <thead><tr><th class="nr">#</th><th>Navn</th><th>Mobil</th><th>Antall</th><th>E-post</th><th>Bedrift, lag, bosted</th><th>Hilsen</th></tr></thead>
+        <tbody id="alle-rader"></tbody>
+      </table></div>
+    </section>
+
+    <section id="hilsner" aria-labelledby="f-hils" hidden>
+      <div class="hilsener" id="hilsen-liste"></div>
+    </section>
+
+    <p class="oppdatert" id="oppdatert" role="status"></p>
   </section>
-  <div class="rull"><table id="tabell" hidden>
-    <thead><tr><th>Navn</th><th>Mobil</th><th>Antall</th><th>E-post</th><th>Bedrift, lag, bosted</th><th>Hilsen</th></tr></thead>
-    <tbody></tbody>
-  </table></div>
 </main>
+
 <script src="supabase-public.js"></script>
 <script>
-const tall = document.getElementById("tall"), tabell = document.getElementById("tabell");
-async function vis(kode){
-  tall.textContent = "Henter …";
-  try{
-    const s = await fetch(window.JB_SUPABASE.url + "/rest/v1/rpc/julebord_bios_liste", {
-      method: "POST",
-      headers: {"Content-Type": "application/json", apikey: window.JB_SUPABASE.publishable,
-                Authorization: "Bearer " + window.JB_SUPABASE.publishable},
-      body: JSON.stringify({p_kode: kode})
-    });
-    const d = await s.json();
-    if(!d.ok){ tall.textContent = "Feil kode."; return; }
-    const kropp = tabell.querySelector("tbody");
-    kropp.textContent = "";
-    let sum = 0;
-    for(const r of d.rader){
-      sum += r.antall;
-      const tr = kropp.insertRow();
-      for(const v of [r.navn, r.telefon, r.antall, r.epost, r.tilhorighet, r.hilsen]) tr.insertCell().textContent = v ?? "";
-    }
-    tall.textContent = d.rader.length + " påmeldinger, " + sum + " personer. Siden er åpnet "
-      + (d.apninger ?? 0) + " ganger (telt fra 9. desember).";
-    byggBios(d.rader, sum);
-    document.getElementById("verktoy").hidden = false;
-    visBiosVisning(true);
-    document.getElementById("laas").hidden = true;
-  }catch(e){ tall.textContent = "Fikk ikke hentet listen. Prøv igjen."; }
-}
 const MAKS = 60;
-function byggBios(rader, sum){
-  const grupper = {};
-  for(const r of rader){
-    const n = (r.tilhorighet || "").trim() || "Uten bedrift eller lag (privat)";
-    (grupper[n] = grupper[n] || []).push(r);
-  }
-  const igjen = Math.max(0, MAKS - sum);
-  document.getElementById("biosTall").textContent =
-    rader.length + " påmeldinger, " + sum + " personer av " + MAKS + " plasser. "
-    + (igjen > 0 ? igjen + " plasser igjen." : "Fullt.") + " Påmeldingsfrist mandag 14. desember kl. 14.00.";
-  const boks = document.getElementById("grupper");
-  boks.textContent = "";
-  const navnene = Object.keys(grupper).sort((a, b) => a.localeCompare(b, "nb"));
-  if(!navnene.length){ boks.textContent = "Ingen påmeldinger ennå."; return; }
-  for(const n of navnene){
-    const rs = grupper[n], antall = rs.reduce((t, r) => t + r.antall, 0);
-    const g = document.createElement("div"); g.className = "gruppe";
-    const h = document.createElement("h3"); h.textContent = n + ": " + antall + (antall === 1 ? " person" : " personer");
-    const ul = document.createElement("ul");
-    for(const r of rs){ const li = document.createElement("li"); li.textContent = r.navn + (r.antall > 1 ? " (" + r.antall + ")" : ""); ul.appendChild(li); }
-    g.append(h, ul); boks.appendChild(g);
-  }
+const FRIST = new Date("2026-12-14T14:00:00+01:00");
+const FEST = new Date("2026-12-15T17:00:00+01:00");
+const $ = id => document.getElementById(id);
+const esc = s => (s ?? "").toString().replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let kode = "", rader = [], apninger = 0, status = null, fane = "bios", timer = null, ringLengde = 2 * Math.PI * 42;
+const kommet = new Set(); const startSett = new Set();
+let sistSett = null; // mengden telefonnumre sett ved forrige besøk, eller null første gang
+try{ const l = localStorage.getItem("jb-sett"); if(l) sistSett = new Set(JSON.parse(l)); }catch(e){}
+try{ JSON.parse(localStorage.getItem("jb-kommet") || "[]").forEach(t => kommet.add(t)); }catch(e){}
+
+async function rpc(fn, body){
+  const r = await fetch(window.JB_SUPABASE.url + "/rest/v1/rpc/" + fn, {method:"POST",
+    headers:{"Content-Type":"application/json", apikey:window.JB_SUPABASE.publishable, Authorization:"Bearer " + window.JB_SUPABASE.publishable},
+    body:JSON.stringify(body || {})});
+  if(!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
 }
-function visBiosVisning(bios){
-  document.getElementById("bios").hidden = !bios;
-  tabell.hidden = bios;
+const sum = rs => rs.reduce((t, r) => t + (Number(r.antall) || 0), 0);
+const gruppeNavn = r => (r.tilhorighet || "").trim() || "Uten bedrift eller lag (privat)";
+const sorter = a => [...a].sort((x, y) => (x.navn || "").localeCompare(y.navn || "", "nb"));
+function treff(r){
+  const q = $("sok").value.trim().toLowerCase();
+  if(!q) return true;
+  return [r.navn, r.telefon, r.epost, r.tilhorighet, r.hilsen].some(v => (v || "").toLowerCase().includes(q));
 }
-document.getElementById("visBios").addEventListener("click", () => visBiosVisning(true));
-document.getElementById("visAlt").addEventListener("click", () => visBiosVisning(false));
-document.getElementById("skrivUt").addEventListener("click", () => { visBiosVisning(true); window.print(); });
-document.getElementById("laas").addEventListener("submit", (e) => { e.preventDefault(); vis(document.getElementById("kode").value); });
-if(location.hash.length > 1) vis(location.hash.slice(1));
+const erNy = r => sistSett !== null && !sistSett.has(r.telefon);
+
+function nedtelling(til){
+  const ms = til - Date.now();
+  if(ms <= 0) return null;
+  const min = Math.floor(ms / 60000), d = Math.floor(min / 1440), t = Math.floor((min % 1440) / 60), m = min % 60;
+  return d > 0 ? d + " d " + t + " t" : (t > 0 ? t + " t " + m + " min" : m + " min");
+}
+function tikk(){
+  const f = nedtelling(FRIST), s = nedtelling(FEST);
+  const stengt = (status && status.stengt) || f === null;
+  $("t-frist").textContent = stengt ? "Stengt" : f;
+  $("t-frist-tekst").textContent = stengt ? "påmeldingen er stengt (frist mandag 14. desember kl. 14.00)" : "til påmeldingsfristen mandag 14. desember kl. 14.00";
+  $("t-fest").textContent = s === null ? "Nå" : s;
+}
+
+function tegnTall(){
+  const p = sum(rader), igjen = Math.max(0, MAKS - p);
+  $("t-personer").textContent = p;
+  $("t-personer-tekst").textContent = "personer av " + MAKS + " plasser";
+  $("t-igjen").textContent = igjen;
+  $("kort-igjen").className = igjen === 0 ? "fullt" : "";
+  if(igjen === 0){ $("kort-igjen").style.color = "#fff"; $("t-igjen").style.color = "#fff"; $("kort-igjen").querySelector("span").style.color = "#fff"; }
+  $("t-pam").textContent = rader.length;
+  $("t-grupper").textContent = new Set(rader.map(gruppeNavn)).size;
+  $("t-apn").textContent = apninger;
+  const ring = $("ring");
+  ring.style.strokeDasharray = ringLengde;
+  ring.style.strokeDashoffset = ringLengde * (1 - Math.min(1, p / MAKS));
+  const nye = rader.filter(r => erNy(r)).length;
+  $("kort-nye").hidden = !(sistSett !== null && nye > 0);
+  $("t-nye").textContent = nye;
+  tikk();
+}
+
+function tegnBios(){
+  const vis = rader.filter(treff), grupper = {};
+  for(const r of vis) (grupper[gruppeNavn(r)] = grupper[gruppeNavn(r)] || []).push(r);
+  const p = sum(rader), igjen = Math.max(0, MAKS - p);
+  $("bios-tall").textContent = rader.length + " påmeldinger, " + p + " personer av " + MAKS + " plasser. " + (igjen > 0 ? igjen + " plasser igjen." : "Fullt.") + " Påmeldingsfrist mandag 14. desember kl. 14.00.";
+  const navn = Object.keys(grupper).sort((a, b) => a.localeCompare(b, "nb"));
+  $("grupper").innerHTML = navn.length ? navn.map(n => {
+    const rs = sorter(grupper[n]), a = sum(rs);
+    return '<div class="gruppe"><h3>' + esc(n) + '<small>' + a + (a === 1 ? " person" : " personer") + '</small></h3><ul>' +
+      rs.map(r => "<li>" + esc(r.navn) + (r.antall > 1 ? " (" + r.antall + ")" : "") + (erNy(r) ? '<span class="merk-ny">ny</span>' : "") + "</li>").join("") + "</ul></div>";
+  }).join("") : '<p class="tom">' + (rader.length ? "Ingen treff på søket." : "Ingen påmeldinger ennå.") + "</p>";
+}
+
+function tegnDor(){
+  const alle = sorter(rader), vis = alle.filter(treff);
+  const kom = alle.filter(r => kommet.has(r.telefon)), komPers = sum(kom);
+  $("dl-tall").textContent = rader.length + " påmeldinger · " + sum(rader) + " personer · " + komPers + " har kommet · utskrevet " +
+    new Date().toLocaleString("nb-NO", {timeZone:"Europe/Oslo", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"});
+  $("dor-rader").innerHTML = (vis.length ? vis.map((r, i) => {
+    const pa = kommet.has(r.telefon);
+    return '<tr><td class="nr">' + (alle.indexOf(r) + 1) + '</td><td><button class="kom" data-kom="' + esc(r.telefon) + '" aria-pressed="' + pa + '">' + (pa ? "✔ Kommet" : "Kom?") + '</button><span class="pbox">' + (pa ? "☑" : "☐") + '</span></td><td><b>' + esc(r.navn) + '</b></td><td class="ant">' + esc(r.antall) + '</td><td>' + esc(r.tilhorighet) + '</td><td>' + esc(r.telefon) + '</td></tr>';
+  }).join("") : '<tr><td colspan="6" class="tom">' + (rader.length ? "Ingen treff på søket." : "Ingen påmeldinger ennå.") + "</td></tr>") +
+  Array.from({length: 8}, () => '<tr class="blank"><td class="nr"></td><td><span class="pbox">☐</span></td><td></td><td></td><td></td><td></td></tr>').join("");
+}
+
+function tegnAlle(){
+  const alle = sorter(rader), vis = alle.filter(treff);
+  $("alle-rader").innerHTML = vis.length ? vis.map(r => '<tr><td class="nr">' + (alle.indexOf(r) + 1) + '</td><td><b>' + esc(r.navn) + "</b>" + (erNy(r) ? '<span class="merk-ny">ny</span>' : "") + "</td><td>" + esc(r.telefon) + '</td><td class="ant">' + esc(r.antall) + "</td><td>" + esc(r.epost) + "</td><td>" + esc(r.tilhorighet) + "</td><td>" + esc(r.hilsen) + "</td></tr>").join("")
+    : '<tr><td colspan="7" class="tom">' + (rader.length ? "Ingen treff på søket." : "Ingen påmeldinger ennå.") + "</td></tr>";
+}
+
+function tegnHilsner(){
+  const hs = sorter(rader).filter(r => (r.hilsen || "").trim() && treff(r));
+  $("hilsen-liste").innerHTML = hs.length ? hs.map(r => '<div class="hilsen"><q>' + esc(r.hilsen) + "</q><cite>" + esc(r.navn) + (r.tilhorighet ? ", " + esc(r.tilhorighet) : "") + "</cite></div>").join("") : '<p class="tom">Ingen hilsener ennå.</p>';
+}
+
+function tegn(){ tegnTall(); tegnBios(); tegnDor(); tegnAlle(); tegnHilsner(); }
+
+function velgFane(f){
+  fane = f;
+  document.querySelectorAll(".fane").forEach(b => b.setAttribute("aria-selected", String(b.dataset.fane === f)));
+  $("p-bios").hidden = f !== "bios"; $("p-dor").hidden = f !== "dor"; $("alle").hidden = f !== "alle"; $("hilsner").hidden = f !== "hilsner";
+}
+
+async function hent(){
+  const d = await rpc("julebord_bios_liste", {p_kode: kode});
+  if(!d.ok) return false;
+  rader = d.rader || []; apninger = d.apninger ?? 0;
+  try{ status = await rpc("julebord_bios_status", {}); }catch(e){ status = null; }
+  tegn();
+  $("oppdatert").textContent = "Sist oppdatert " + new Date().toLocaleTimeString("nb-NO", {timeZone:"Europe/Oslo"}) + ". Listen oppdateres av seg selv hvert minutt mens siden er åpen.";
+  try{ localStorage.setItem("jb-sett", JSON.stringify(rader.map(r => r.telefon))); }catch(e){}
+  return true;
+}
+
+async function apne(k){
+  kode = k; $("feil").textContent = "";
+  try{
+    if(await hent()){
+      $("laas").hidden = true; $("innhold").hidden = false;
+      clearInterval(timer);
+      timer = setInterval(() => { if(!document.hidden){ hent().catch(() => {}); tikk(); } }, 60000);
+      return true;
+    }
+    $("feil").textContent = "Feil kode.";
+  }catch(e){ $("feil").textContent = "Fikk ikke kontakt. Prøv igjen."; }
+  $("laas").hidden = false;
+  return false;
+}
+
+$("laas").addEventListener("submit", e => { e.preventDefault(); apne($("kode").value.trim()); });
+$("oppd").onclick = () => hent().catch(() => { $("oppdatert").textContent = "Fikk ikke hentet listen. Prøv igjen."; });
+$("sok").addEventListener("input", () => { tegnBios(); tegnDor(); tegnAlle(); tegnHilsner(); });
+document.querySelector(".faner").addEventListener("click", e => { const b = e.target.closest(".fane"); if(b) velgFane(b.dataset.fane); });
+$("dor-rader").addEventListener("click", e => {
+  const b = e.target.closest("[data-kom]"); if(!b) return;
+  const t = b.dataset.kom; kommet.has(t) ? kommet.delete(t) : kommet.add(t);
+  try{ localStorage.setItem("jb-kommet", JSON.stringify([...kommet])); }catch(e){}
+  tegnDor();
+});
+$("skriv").onclick = () => {
+  const dor = fane === "dor";
+  document.body.classList.add(dor ? "pr-dor" : "pr-bios");
+  if(!dor && fane !== "bios") velgFane("bios");
+  window.print();
+};
+window.addEventListener("afterprint", () => document.body.classList.remove("pr-dor", "pr-bios"));
+$("csv").onclick = () => {
+  const q = v => '"' + (v ?? "").toString().replace(/"/g, '""') + '"';
+  const hode = ["Nr", "Navn", "Mobil", "E-post", "Antall", "Bedrift, lag, bosted", "Hilsen"];
+  const linjer = sorter(rader).map((r, i) => [i + 1, r.navn, r.telefon, r.epost, r.antall, r.tilhorighet, r.hilsen].map(q).join(";"));
+  const blob = new Blob(["﻿" + [hode.map(q).join(";"), ...linjer].join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "julebord-bios-pameldte.csv"; a.click();
+};
+
+// Koden kommer fra lenken (etter #), som før. Den sendes aldri til en tjener.
+const lenkeKode = decodeURIComponent(location.hash.slice(1)).trim();
+if(lenkeKode){ $("laas").hidden = true; apne(lenkeKode); }
 </script>
 </body>
 </html>
