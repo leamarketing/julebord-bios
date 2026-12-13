@@ -103,6 +103,8 @@ textarea{min-height:84px;resize:vertical}
 .medlemskap legend{padding:0 6px}
 .hotell{border:1.5px dashed var(--gran);border-radius:14px;padding:14px 16px 10px;background:#eef6f1}
 .hotell legend{padding:0 6px}
+.buss-felt{border:1.5px dashed var(--gran);border-radius:14px;padding:14px 16px 10px;background:#eef6f1;margin-bottom:18px}
+.buss-felt legend{padding:0 6px}
 .avkryss{display:flex;gap:12px;align-items:flex-start;font-weight:500;margin:6px 0 8px;cursor:pointer}
 .avkryss input{width:22px;height:22px;margin-top:2px;flex:0 0 auto;accent-color:var(--gran)}
 .samtykke{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:.93rem;color:var(--dempet);margin:6px 0 20px}
@@ -430,6 +432,13 @@ footer{padding-bottom:96px}
             <textarea id="hilsen" name="hilsen" maxlength="500"></textarea>
           </div>
 
+          <fieldset class="buss-felt">
+            <legend class="etikett">🚌 Busstransport</legend>
+            <label class="avkryss"><input type="checkbox" id="buss" name="buss">
+              <span>Vi ønsker busstransport til Bios</span></label>
+            <p class="hjelp">Trenger du og følget ditt skyss? Kryss av, så ser arrangøren på muligheten.</p>
+          </fieldset>
+
           <div class="felt" id="f-samtykke" style="margin-bottom:0">
             <label class="samtykke"><input type="checkbox" id="samtykke" required>
               <span>Jeg godtar at vi (Polar Arena Land Trust, ved Geir Amdal) bruker opplysningene til å planlegge kvelden og gi meg beskjed om endringer, og at Bios Café får navn, bedrift, lag eller bosted og antall, så de vet hvem som kommer. Mobil, e-post og hilsen deles ikke med Bios. Opplysningene slettes senest 15. januar 2027. Du kan be om innsyn eller sletting på geiramdal@gmail.com.</span></label>
@@ -448,6 +457,7 @@ footer{padding-bottom:96px}
             <div><span>Antall</span><b id="o-antall"></b></div>
             <div><span>Tid</span><b>Tirsdag 15. desember kl. 17.00</b></div>
             <div><span>Sted</span><b>Bios Café, Storslett</b></div>
+            <div id="o-buss" hidden><span>Busstransport</span><b>Ønsket ✔</b></div>
           </div>
           <p><a class="knapp matknapp" href="#mat">Husk å bestille maten <span aria-hidden="true">🍽️</span></a></p>
           <p><button class="knapp sekundar" type="button" id="kalender">Legg i kalenderen</button></p>
@@ -508,6 +518,7 @@ fetch(window.JB_SUPABASE.url + "/rest/v1/rpc/julebord_bios_status", {
 function takk(navn, antall){
   document.getElementById("o-navn").textContent = navn;
   document.getElementById("o-antall").textContent = antall + (antall === 1 ? " person" : " personer");
+  if(document.getElementById("buss").checked) document.getElementById("o-buss").hidden = false;
   skjema.classList.add("skjult");
   const boks = document.getElementById("takk");
   boks.classList.add("vis");
@@ -538,7 +549,8 @@ skjema.addEventListener("submit", async (e) => {
       headers: {"Content-Type": "application/json", apikey: window.JB_SUPABASE.publishable,
                 Authorization: "Bearer " + window.JB_SUPABASE.publishable},
       body: JSON.stringify({p_navn: navn, p_telefon: tlf, p_epost: epost,
-        p_tilhorighet: skjema.elements.bedrift.value, p_antall: antall, p_hilsen: skjema.elements.hilsen.value})
+        p_tilhorighet: skjema.elements.bedrift.value, p_antall: antall, p_hilsen: skjema.elements.hilsen.value,
+        p_buss: !!document.getElementById("buss").checked})
     });
     if(!svar.ok) throw new Error("svar " + svar.status);
     const d = await svar.json();

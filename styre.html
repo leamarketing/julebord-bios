@@ -19,7 +19,7 @@ button,input{font:inherit}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gull);outline-offset:2px}
 
 /* Toppfelt: samme stemning som invitasjonen */
-.topp{position:relative;color:#fff;padding:26px 16px 30px;
+.topp{position:relative;color:#fff;padding:26px 16px 30px;overflow:hidden;
   background:radial-gradient(900px 380px at 50% -20%,rgba(232,176,75,.30),transparent 60%),
              radial-gradient(600px 300px at 12% 30%,rgba(80,190,150,.20),transparent 60%),
              radial-gradient(600px 300px at 92% 40%,rgba(184,50,43,.22),transparent 60%),var(--natt)}
@@ -121,39 +121,60 @@ textarea{width:100%;padding:11px 14px;border:1.5px solid #8f8778;border-radius:1
 .les:fullscreen h2{color:var(--gull2)}
 /* Utskrift */
 #dl-topp{display:none}
+#sno{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.lysrekke{position:absolute;left:0;right:0;bottom:0;height:36px;z-index:1;pointer-events:none;display:flex;justify-content:space-around}
+.lysrekke i{position:relative;width:9px;height:14px;border-radius:50% 50% 45% 45%;margin-top:10px;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:blink var(--t,1.6s) ease-in-out infinite;animation-delay:var(--d,0s)}
+.lysrekke i::before{content:"";position:absolute;top:-4px;left:1.5px;width:6px;height:5px;border-radius:2px;background:#2d3b35}
+.lysrekke i:nth-child(4n+1){--c:#ff5a4f;--d:0s}
+.lysrekke i:nth-child(4n+2){--c:#ffd36b;--d:.4s;--t:1.9s}
+.lysrekke i:nth-child(4n+3){--c:#6fe0a8;--d:.8s}
+.lysrekke i:nth-child(4n+4){--c:#7fc4ff;--d:1.2s;--t:2.1s}
+.lysrekke i:nth-child(odd){margin-top:14px}
+@keyframes blink{0%,100%{opacity:1;filter:brightness(1.2)}50%{opacity:.3;box-shadow:0 0 2px 0 var(--c);filter:brightness(.7)}}
+.tall > div{transition:transform .15s,box-shadow .15s}
+.tall > div:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.1)}
+.tall .buss{background:#eef6f1;border-color:#a8d4be}
+.tall .buss b{color:var(--gran)}
+.takk-person{background:#fff;border:1px solid var(--linje);border-radius:12px;padding:10px 14px;margin:6px 0}
+.takk-person b{color:var(--natt)}
+.takk-person .epost{color:var(--dempet);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.lysrekke i{animation:none!important;display:none}#sno{display:none}}
 @media print{
-  @page{margin:12mm}
+  @page{margin:14mm 12mm}
   body{background:#fff;font-size:11pt}
-  .topp,.tall,.verktoy,.oppdatert,.logg,#hilsner,#alle,.hjelp,.behov,.tl,#p-svar,#p-les,#p-etter{display:none!important}
+  .topp,.tall,.verktoy,.oppdatert,.logg,#hilsner,#alle,.hjelp,.behov,.tl,#p-svar,#p-les,#p-etter,#sno,.lysrekke{display:none!important}
   main{padding:0;max-width:none}
   body.pr-bios #p-dor{display:none!important}
   body.pr-dor #p-bios{display:none!important}
   body.pr-bios #p-bios{display:block!important}
   body.pr-dor #p-dor{display:block!important}
-  .biskop{display:block;margin:0 0 8px}
-  #dl-topp{display:block;margin:0 0 8px}
-  #dl-topp h1{font-size:16pt;color:#000}
-  .gruppe{border:1px solid #888;border-left:4px solid #888}
+  .biskop{display:block;margin:0 0 12px;font-size:11pt}
+  #dl-topp{display:block;text-align:center;margin:0 0 16px;border-bottom:3px double #1d4a3c;padding-bottom:12px}
+  #dl-topp h1{font-size:18pt;color:#000;margin:0 0 4px}
+  #dl-topp p{margin:4px 0 0;font-size:10pt}
+  .gruppe{page-break-inside:avoid;border:1.5px solid #888;border-left:5px solid #c9a45a;border-radius:8px;padding:10px 14px;margin-bottom:10px}
+  .gruppe h3{font-size:12pt;border-bottom:1px solid #ccc;padding-bottom:4px;margin-bottom:6px}
   .merk-ny{display:none}
-  .rull{border:0;border-radius:0;overflow:visible}
-  th,td{border:1px solid #888;padding:5px 6px}
-  th{background:#eee;font-size:9pt}
+  .rull{border:2px solid #444;border-radius:8px;overflow:visible}
+  th,td{border:1px solid #999;padding:6px 8px}
+  th{background:#f0ead6!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9pt;font-weight:700}
+  tr:nth-child(even) td{background:#fafaf5}
   tr{break-inside:avoid}
   .kom{display:none}
-  .pbox{display:inline;font-size:14pt}
-  tr.blank td{height:9mm}
+  .pbox{display:inline;font-size:16pt}
+  tr.blank td{height:10mm;border-bottom:1px dotted #aaa}
 }
 </style>
 </head>
 <body>
-<header class="topp"><div class="inn">
+<header class="topp"><canvas id="sno" aria-hidden="true"></canvas><div class="inn">
   <img src="palt-logo.png" alt="">
   <div>
     <span class="merke">Arrangørside · kun for arrangører</span>
     <h1>Julebord på Bios</h1>
     <p>Tirsdag 15. desember 2026 kl. 17.00 · Bios Café</p>
   </div>
-</div></header>
+</div><div class="lysrekke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
 
 <main>
   <form class="kort logg" id="laas">
@@ -179,6 +200,7 @@ textarea{width:100%;padding:11px 14px;border:1.5px solid #8f8778;border-radius:1
       <div class="frist"><b id="t-frist">-</b><span id="t-frist-tekst">til påmeldingsfristen mandag 14. desember kl. 14.00</span></div>
       <div class="fest"><b id="t-fest">-</b><span>til festen tirsdag 15. desember kl. 17.00</span></div>
       <div class="nye" id="kort-nye" hidden><b id="t-nye">0</b><span>nye siden du sist så listen</span></div>
+      <div class="buss" id="kort-buss"><b id="t-buss">0</b><span>ønsker busstransport</span></div>
       <div><b id="t-apn">0</b><span>ganger invitasjonen er åpnet</span></div>
     </div>
 
@@ -214,7 +236,7 @@ textarea{width:100%;padding:11px 14px;border:1.5px solid #8f8778;border-radius:1
       <div id="dl-topp"><h1>Dørliste: julebord på Bios</h1><p id="dl-tall"></p></div>
       <p class="liten hjelp">Trykk «Kom» når gjesten dukker opp. Avkrysningen lagres bare på denne enheten og sendes ikke til noen. Ved utskrift får du en dørliste med ruter og tomme linjer til de som kommer uten påmelding.</p>
       <div class="rull"><table>
-        <thead><tr><th class="nr">#</th><th>Kom</th><th>Navn</th><th>Antall</th><th>Bedrift, lag, bosted</th><th>Mobil</th></tr></thead>
+        <thead><tr><th class="nr">#</th><th>Kom</th><th>Navn</th><th>Antall</th><th>Bedrift, lag, bosted</th><th>Mobil</th><th>🚌</th></tr></thead>
         <tbody id="dor-rader"></tbody>
       </table></div>
     </section>
@@ -237,12 +259,16 @@ textarea{width:100%;padding:11px 14px;border:1.5px solid #8f8778;border-radius:1
       <p class="liten hjelp">Ferdig takkemelding til gjestene. Tallene bygger på de som er krysset av som kommet, eller alle påmeldte hvis ingen er krysset av. Rediger teksten fritt før du kopierer.</p>
       <textarea id="takk" rows="9" aria-label="Takkemelding"></textarea>
       <div class="knapprad"><button class="knapp" id="takk-kopier" type="button">Kopier takkemelding</button></div>
+      <h3 style="margin-top:24px">Takkebrev per person</h3>
+      <p class="liten">Gjestene som har oppgitt e-post og er krysset av som kommet. Hvis ingen er krysset av, vises alle med e-post. Sendes dagen etter julebordet (16. desember).</p>
+      <div id="takk-liste"></div>
+      <div class="knapprad"><button class="knapp" id="takk-per" type="button">Kopier alle takkebrev</button></div>
       <p class="liten">Husk å slette påmeldingene etter arrangementet, slik samtykket lover (senest <span id="slettedato"></span>).</p>
     </section>
 
     <section id="alle" aria-labelledby="f-alle" hidden>
       <div class="rull"><table>
-        <thead><tr><th class="nr">#</th><th>Navn</th><th>Mobil</th><th>Antall</th><th>E-post</th><th>Bedrift, lag, bosted</th><th>Hilsen</th></tr></thead>
+        <thead><tr><th class="nr">#</th><th>Navn</th><th>Mobil</th><th>Antall</th><th>E-post</th><th>Bedrift, lag, bosted</th><th>Hilsen</th><th>🚌</th></tr></thead>
         <tbody id="alle-rader"></tbody>
       </table></div>
     </section>
@@ -316,6 +342,7 @@ function tegnTall(){
   const nye = rader.filter(r => erNy(r)).length;
   $("kort-nye").hidden = !(sistSett !== null && nye > 0);
   $("t-nye").textContent = nye;
+  const bussAnt = rader.filter(r => r.buss).length; const bussPers = sum(rader.filter(r => r.buss)); $("t-buss").textContent = bussPers + " (" + bussAnt + " påm.)";
   tikk();
 }
 
@@ -328,7 +355,7 @@ function tegnBios(){
   $("grupper").innerHTML = navn.length ? navn.map(n => {
     const rs = sorter(grupper[n]), a = sum(rs);
     return '<div class="gruppe"><h3>' + esc(n) + '<small>' + a + (a === 1 ? " person" : " personer") + '</small></h3><ul>' +
-      rs.map(r => "<li>" + esc(r.navn) + (r.antall > 1 ? " (" + r.antall + ")" : "") + (erNy(r) ? '<span class="merk-ny">ny</span>' : "") + "</li>").join("") + "</ul></div>";
+      rs.map(r => "<li>" + esc(r.navn) + (r.buss ? " 🚌" : "") + (r.antall > 1 ? " (" + r.antall + ")" : "") + (erNy(r) ? '<span class="merk-ny">ny</span>' : "") + "</li>").join("") + "</ul></div>";
   }).join("") : '<p class="tom">' + (rader.length ? "Ingen treff på søket." : "Ingen påmeldinger ennå.") + "</p>";
 }
 
@@ -339,15 +366,15 @@ function tegnDor(){
     new Date().toLocaleString("nb-NO", {timeZone:"Europe/Oslo", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"});
   $("dor-rader").innerHTML = (vis.length ? vis.map((r, i) => {
     const pa = kommet.has(r.telefon);
-    return '<tr><td class="nr">' + (alle.indexOf(r) + 1) + '</td><td><button class="kom" data-kom="' + esc(r.telefon) + '" aria-pressed="' + pa + '">' + (pa ? "✔ Kommet" : "Kom?") + '</button><span class="pbox">' + (pa ? "☑" : "☐") + '</span></td><td><b>' + esc(r.navn) + '</b></td><td class="ant">' + esc(r.antall) + '</td><td>' + esc(r.tilhorighet) + '</td><td>' + esc(r.telefon) + '</td></tr>';
-  }).join("") : '<tr><td colspan="6" class="tom">' + (rader.length ? "Ingen treff på søket." : "Ingen påmeldinger ennå.") + "</td></tr>") +
-  Array.from({length: 8}, () => '<tr class="blank"><td class="nr"></td><td><span class="pbox">☐</span></td><td></td><td></td><td></td><td></td></tr>').join("");
+    return '<tr><td class="nr">' + (alle.indexOf(r) + 1) + '</td><td><button class="kom" data-kom="' + esc(r.telefon) + '" aria-pressed="' + pa + '">' + (pa ? "✔ Kommet" : "Kom?") + '</button><span class="pbox">' + (pa ? "☑" : "☐") + '</span></td><td><b>' + esc(r.navn) + '</b></td><td class="ant">' + esc(r.antall) + '</td><td>' + esc(r.tilhorighet) + '</td><td>' + esc(r.telefon) + '</td><td>' + (r.buss ? '🚌' : '') + '</td></tr>';
+  }).join("") : '<tr><td colspan="7" class="tom">' + (rader.length ? "Ingen treff på søket." : "Ingen påmeldinger ennå.") + "</td></tr>") +
+  Array.from({length: 8}, () => '<tr class="blank"><td class="nr"></td><td><span class="pbox">☐</span></td><td></td><td></td><td></td><td></td><td></td></tr>').join("");
 }
 
 function tegnAlle(){
   const alle = sorter(rader), vis = alle.filter(treff);
-  $("alle-rader").innerHTML = vis.length ? vis.map(r => '<tr><td class="nr">' + (alle.indexOf(r) + 1) + '</td><td><b>' + esc(r.navn) + "</b>" + (erNy(r) ? '<span class="merk-ny">ny</span>' : "") + "</td><td>" + esc(r.telefon) + '</td><td class="ant">' + esc(r.antall) + "</td><td>" + esc(r.epost) + "</td><td>" + esc(r.tilhorighet) + "</td><td>" + esc(r.hilsen) + "</td></tr>").join("")
-    : '<tr><td colspan="7" class="tom">' + (rader.length ? "Ingen treff på søket." : "Ingen påmeldinger ennå.") + "</td></tr>";
+  $("alle-rader").innerHTML = vis.length ? vis.map(r => '<tr><td class="nr">' + (alle.indexOf(r) + 1) + '</td><td><b>' + esc(r.navn) + "</b>" + (erNy(r) ? '<span class="merk-ny">ny</span>' : "") + "</td><td>" + esc(r.telefon) + '</td><td class="ant">' + esc(r.antall) + "</td><td>" + esc(r.epost) + "</td><td>" + esc(r.tilhorighet) + "</td><td>" + esc(r.hilsen) + "</td><td>" + (r.buss ? "🚌" : "") + "</td></tr>").join("")
+    : '<tr><td colspan="8" class="tom">' + (rader.length ? "Ingen treff på søket." : "Ingen påmeldinger ennå.") + "</td></tr>";
 }
 
 function tegnHilsner(){
@@ -407,8 +434,10 @@ function tegnLes(){
   for(const r of liste) (g[gruppeNavn(r)] = g[gruppeNavn(r)] || []).push(r);
   const navn = Object.keys(g).sort((a, b) => a.localeCompare(b, "nb"));
   const pers = sum(liste);
+  const bussListe = liste.filter(r => r.buss);
+  const bussTekst = bussListe.length ? "<p><b>Busstransport:</b> " + bussListe.map(r => esc(r.navn)).join(", ") + " ønsker skyss.</p>" : "";
   $("les-boks").innerHTML = "<h2>Velkommen til " + esc(A.tittel.toLowerCase().replace(/ på .*/, "")) + " på " + esc(A.sted) + "!</h2>" +
-    (liste.length ? "<p>I kveld er vi " + pers + " personer.</p>" + navn.map(n => "<p><b>" + (n.startsWith("Uten bedrift") ? "Og så de som kommer privat" : esc(n)) + ":</b> " + sorter(g[n]).map(r => esc(r.navn) + (r.antall > 1 ? " (+" + (r.antall - 1) + ")" : "")).join(", ") + ".</p>").join("") + "<p>Dere er hjertelig velkommen. Fint at dere kom!</p>"
+    (liste.length ? "<p>I kveld er vi " + pers + " personer.</p>" + navn.map(n => "<p><b>" + (n.startsWith("Uten bedrift") ? "Og så de som kommer privat" : esc(n)) + ":</b> " + sorter(g[n]).map(r => esc(r.navn) + (r.antall > 1 ? " (+" + (r.antall - 1) + ")" : "")).join(", ") + ".</p>").join("") + bussTekst + "<p>Dere er hjertelig velkommen. Fint at dere kom!</p>"
       : "<p>" + (kun ? "Ingen er krysset av som kommet ennå. Kryss av i fanen Dørliste." : "Ingen påmeldinger ennå.") + "</p>");
 }
 let takkRedigert = false;
@@ -417,6 +446,14 @@ function tegnEtter(){
   if(takkRedigert) return;
   const kom = rader.filter(r => kommet.has(r.telefon)), liste = kom.length ? kom : rader, pers = sum(liste), g = new Set(liste.map(gruppeNavn)).size;
   $("takk").value = "Takk for en fin kveld på " + A.sted + "!\n\nVi var " + pers + " personer" + (g > 1 ? " fra " + g + " ulike bedrifter, lag og steder" : "") + ", og det ble en kveld med mye bra å ta med seg.\n\nHa en fin juletid. Vi håper å se dere igjen!\n\nHilsen arrangørene";
+  tegnTakkListe();
+}
+function tegnTakkListe(){
+  const komListe = rader.filter(r => kommet.has(r.telefon));
+  const liste = (komListe.length ? komListe : rader).filter(r => (r.epost || "").trim());
+  const el = $("takk-liste");
+  if(!liste.length){ el.innerHTML = '<p class="liten">Ingen gjester med e-postadresse' + (komListe.length ? ' blant de som kom.' : '.') + '</p>'; return; }
+  el.innerHTML = liste.map(r => '<div class="takk-person"><b>' + esc(r.navn) + '</b> <span class="epost">' + esc(r.epost) + '</span></div>').join("");
 }
 function tegn(){ tegnTall(); tegnTidslinje(); tegnBios(); tegnDor(); tegnSvar(); tegnLes(); tegnEtter(); tegnAlle(); tegnHilsner();
   if(document.activeElement !== $("pl")) $("pl").value = MAKS; }
@@ -431,7 +468,7 @@ function velgFane(f){
 const DEMO = decodeURIComponent(location.hash.slice(1)).trim().toLowerCase() === "demo";
 function demoData(){
   const n = [["Anita Eksempel","Nordreisa Fiskelag",2],["Bjørn Prøvesen","Nordreisa Fiskelag",1],["Camilla Demo","Motvind Troms",1],["Dag Fiktiv","Motvind Troms",1],["Eva Mock","Sandnes Fjord Camping",2],["Frode Test","Sandnes Fjord Camping",1],["Grete Demo","",1],["Hans Eksempel","Bios Café-venner",3],["Ida Prøve","Storslett Næringsforening",2],["Jon Fiktiv","Storslett Næringsforening",1],["Kari Mock","Motvind Troms",1],["Leif Demo","",1],["Mona Test","Nordreisa Fiskelag",2],["Nils Eksempel","Bios Café-venner",1],["Oda Prøve","Sandnes Fjord Camping",1]];
-  return {ok:true, apninger:212, rader:n.map((x,i) => ({navn:x[0], telefon:"DEMO"+i, epost:i%2?"navn@eksempel.no":null, tilhorighet:x[1]||null, antall:x[2], hilsen:i%4===0?"Gleder meg! Hilsen "+x[0].split(" ")[0]:null, opprettet:new Date(Date.now() - Math.max(0, 5 - Math.floor(i / 3)) * 86400000 - i * 3600000).toISOString()}))};
+  return {ok:true, apninger:212, rader:n.map((x,i) => ({navn:x[0], telefon:"DEMO"+i, epost:i%2?"navn@eksempel.no":null, tilhorighet:x[1]||null, antall:x[2], hilsen:i%4===0?"Gleder meg! Hilsen "+x[0].split(" ")[0]:null, opprettet:new Date(Date.now() - Math.max(0, 5 - Math.floor(i / 3)) * 86400000 - i * 3600000).toISOString(), buss:i===0||i===4||i===7}))};
 }
 async function hent(){
   const d = DEMO ? demoData() : await rpc("julebord_bios_liste", {p_kode: kode});
@@ -505,8 +542,10 @@ $("skriv").onclick = () => {
 window.addEventListener("afterprint", () => document.body.classList.remove("pr-dor", "pr-bios"));
 $("kopier").onclick = async () => {
   const g = {}; for(const r of rader) (g[gruppeNavn(r)] = g[gruppeNavn(r)] || []).push(r);
+  const bussNavn = rader.filter(r => r.buss).map(r => r.navn);
   const linjer = ["Julebord på Bios Café, tirsdag 15. desember kl. 17.00.", "Påmeldt så langt: " + sum(rader) + " personer (" + rader.length + " påmeldinger), maks " + MAKS + ".", ""]
     .concat(Object.keys(g).sort((a, b) => a.localeCompare(b, "nb")).map(n => n + ": " + sum(g[n]) + " (" + sorter(g[n]).map(r => r.navn + (r.antall > 1 ? " +" + (r.antall - 1) : "")).join(", ") + ")"));
+  if(bussNavn.length) linjer.push("", "Busstransport (" + bussNavn.length + "): " + bussNavn.join(", "));
   const tekst = linjer.join("\n");
   try{ await navigator.clipboard.writeText(tekst); $("kopier").textContent = "Kopiert ✔"; }
   catch(e){ window.prompt("Kopier teksten:", tekst); }
@@ -514,8 +553,8 @@ $("kopier").onclick = async () => {
 };
 $("csv").onclick = () => {
   const q = v => '"' + (v ?? "").toString().replace(/"/g, '""') + '"';
-  const hode = ["Nr", "Navn", "Mobil", "E-post", "Antall", "Bedrift, lag, bosted", "Hilsen"];
-  const linjer = sorter(rader).map((r, i) => [i + 1, r.navn, r.telefon, r.epost, r.antall, r.tilhorighet, r.hilsen].map(q).join(";"));
+  const hode = ["Nr", "Navn", "Mobil", "E-post", "Antall", "Bedrift, lag, bosted", "Hilsen", "Buss"];
+  const linjer = sorter(rader).map((r, i) => [i + 1, r.navn, r.telefon, r.epost, r.antall, r.tilhorighet, r.hilsen, r.buss ? "Ja" : ""].map(q).join(";"));
   const blob = new Blob(["﻿" + [hode.map(q).join(";"), ...linjer].join("\r\n")], {type:"text/csv;charset=utf-8"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
   a.download = "julebord-bios-pameldte.csv"; a.click();
@@ -525,6 +564,28 @@ $("csv").onclick = () => {
 const lenkeKode = decodeURIComponent(location.hash.slice(1)).trim();
 if(DEMO){ $("laas").hidden = true; apne("demo"); }
 else if(lenkeKode){ $("laas").hidden = true; apne(lenkeKode); }
+$("takk-per").onclick = async () => {
+  const komListe = rader.filter(r => kommet.has(r.telefon));
+  const liste = (komListe.length ? komListe : rader).filter(r => (r.epost || "").trim());
+  const tekst = liste.map(r => "Til: " + r.epost + "\n\nHei " + r.navn.split(" ")[0] + "!\n\nTakk for en fin kveld på Bios Café! Vi setter pris på at du tok turen, og håper du hadde det like bra som oss.\n\nGod jul og godt nytt år!\n\nVarm hilsen\nGeir og arrangørene\n---").join("\n\n");
+  try{ await navigator.clipboard.writeText(tekst); $("takk-per").textContent = "Kopiert ✔"; }catch(e){ window.prompt("Kopier:", tekst); }
+  setTimeout(() => { $("takk-per").textContent = "Kopier alle takkebrev"; }, 2500);
+};
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.getElementById("sno"); if(!c) return;
+  const x = c.getContext("2d"); let w, h, fl = [];
+  function str(){ w = c.width = c.offsetWidth; h = c.height = c.offsetHeight;
+    fl = Array.from({length: 20}, () => ({x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.8+.5, s:Math.random()*.4+.2, d:Math.random()*Math.PI*2})); }
+  str(); addEventListener("resize", str);
+  (function tegn(){
+    x.clearRect(0,0,w,h); x.fillStyle = "rgba(255,255,255,.65)";
+    for(const f of fl){ f.y += f.s; f.d += .01; f.x += Math.sin(f.d)*.3;
+      if(f.y > h){ f.y = -4; f.x = Math.random()*w; }
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, Math.PI*2); x.fill(); }
+    requestAnimationFrame(tegn);
+  })();
+})();
 </script>
 </body>
 </html>
